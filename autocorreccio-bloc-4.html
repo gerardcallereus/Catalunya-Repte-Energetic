@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autocorrecció Bloc 4 — Catalunya: Repte Energètic</title>
+  <style>
+    /* ─── VARIABLES I TEMA GENERAL ─── */
+    :root {
+      --primary: #0284c7;
+      --secondary: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --indigo: #4f46e5;
+      --purple: #7c3aed;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --bg: #f8fafc;
+      --border: #cbd5e1;
+      --correct: #0284c7;
+      --correct-bg: #f0f9ff;
+      --correct-border: #bae6fd;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background: var(--bg);
+      line-height: 1.4;
+      font-size: 8.8pt;
+    }
+
+    .page-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 16px 22px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm 12mm 12mm;
+      }
+      body {
+        background: #fff !important;
+        font-size: 8.5pt;
+        color: #0f172a !important;
+      }
+      .page-wrapper {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+      .page-break { display: none !important; }
+      .no-break { break-inside: avoid; page-break-inside: avoid; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+
+    /* ─── NAVIGATION BAR (NO PRINT) ─── */
+    .block-nav-bar {
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      margin-bottom: 14px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .nav-tag {
+      font-size: 9.5px;
+      background: rgba(2, 132, 199, 0.3);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.08);
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.2); color: #fff; }
+    .nav-btn.active { background: #0284c7; color: #fff; font-weight: 700; }
+    .nav-btn.secondary { background: rgba(5, 150, 105, 0.2); color: #6ee7b7; }
+    .nav-separator { color: #475569; font-size: 11px; margin: 0 2px; }
+    
+    .print-action-btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 11.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .print-action-btn:hover { background: #0369a1; }
+
+    /* ─── ENCAPÇALAMENT DE PÀGINA ─── */
+    .header-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .header-badge {
+      font-size: 7.5pt;
+      font-weight: 800;
+      color: var(--correct);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .header-title {
+      font-size: 12.5pt;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 1px 0 2px 0;
+      line-height: 1.2;
+    }
+    .header-desc {
+      font-size: 8pt;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .student-fields {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 8.2pt;
+      background: var(--bg);
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px dashed var(--border);
+    }
+    .student-field {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .student-field .line {
+      flex: 1;
+      border-bottom: 1px dotted var(--text-muted);
+      height: 14px;
+    }
+
+    /* ─── ENCAPÇALAMENT DE TASCA ─── */
+    .task-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 6px 10px;
+      font-size: 9.5pt;
+      font-weight: 800;
+      margin: 12px 0 8px 0;
+      border-radius: 6px;
+      border-left: 5px solid var(--correct);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      page-break-inside: avoid;
+      page-break-after: avoid;
+    }
+    .task-badge-pts {
+      background: var(--correct);
+      color: white;
+      font-size: 8pt;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* ─── BLOCS DE SOLUCIÓ PAS A PAS ─── */
+    .solution-block {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--correct);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin-bottom: 8px;
+      page-break-inside: avoid;
+    }
+    .solution-title {
+      font-weight: 700;
+      font-size: 8.8pt;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .solution-points {
+      background: var(--correct-bg);
+      color: var(--correct);
+      font-size: 7.2pt;
+      font-weight: 800;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--correct-border);
+    }
+    .step-box {
+      background: var(--bg);
+      border-radius: 4px;
+      padding: 5px 8px;
+      margin: 4px 0;
+      font-size: 8pt;
+      line-height: 1.35;
+    }
+    .step-box strong { color: var(--text-main); }
+    .step-formula {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #0369a1;
+      font-weight: 700;
+      background: #e0f2fe;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .error-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: 4px;
+      padding: 4px 8px;
+      margin-top: 4px;
+      font-size: 7.6pt;
+      color: #991b1b;
+    }
+
+    /* ─── TAULES COMPACTES ─── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+      margin-bottom: 6px;
+    }
+    th {
+      background: #0f172a;
+      color: white;
+      padding: 4px 6px;
+      text-align: left;
+      font-weight: 700;
+    }
+    td {
+      padding: 4px 6px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.3;
+    }
+    .ans-highlight {
+      background: #e0f2fe;
+      font-weight: 700;
+      color: #0369a1;
+    }
+  </style>
+</head>
+<body>
+
+<!-- BARRA DE NAVEGACIÓ (NO PRINT) -->
+<div class="block-nav-bar no-print">
+  <div class="nav-brand">
+    <span>⚡ Catalunya: Repte Energètic</span>
+    <span class="nav-tag">Dossiers & Autocorrecció</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-btn secondary">🏠 Portada Web</a>
+    <span class="nav-separator">|</span>
+    <span style="font-size: 10px; color: #94a3b8; font-weight: 700; text-transform: uppercase;">Dossiers:</span>
+    <a href="dossier-bloc-1.html" class="nav-btn">Bloc 1</a>
+    <a href="dossier-bloc-2.html" class="nav-btn">Bloc 2</a>
+    <a href="dossier-bloc-3.html" class="nav-btn">Bloc 3</a>
+    <a href="dossier-bloc-4.html" class="nav-btn">Bloc 4</a>
+    <a href="dossier-bloc-5.html" class="nav-btn">Bloc 5</a>
+    <a href="dossier-bloc-6.html" class="nav-btn">Bloc 6</a>
+    <a href="prova-blocs-1-3.html" class="nav-btn">📝 Prova</a>
+    <span class="nav-separator">|</span>
+    <span style="font-size: 10px; color: #34d399; font-weight: 700; text-transform: uppercase;">Autocorrecció:</span>
+    <a href="autocorreccio-bloc-1.html" class="nav-btn">✅ Bloc 1</a>
+    <a href="autocorreccio-bloc-2.html" class="nav-btn">✅ Bloc 2</a>
+    <a href="autocorreccio-bloc-3.html" class="nav-btn">✅ Bloc 3</a>
+    <a href="autocorreccio-bloc-4.html" class="nav-btn active">✅ Bloc 4</a>
+    <a href="autocorreccio-bloc-5.html" class="nav-btn">✅ Bloc 5</a>
+    <a href="autocorreccio-bloc-6.html" class="nav-btn">✅ Bloc 6</a>
+    <a href="prova-blocs-1-3-solucions.html" class="nav-btn">✅ Prova</a>
+  </div>
+  <button class="print-action-btn" onclick="window.print()">🖨️ Imprimir Autocorrecció (PDF)</button>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- CAPÇALERA -->
+  <div class="header-card no-break">
+    <div class="header-top">
+      <div>
+        <div class="header-badge">GUIA D'AUTOCORRECCIÓ I AUTOAVALUACIÓ · BLOC 4</div>
+        <div class="header-title">Demanda, Distribució i Xarxa Elèctrica (Smart Grid)</div>
+        <div class="header-desc">Pauta de correcció detallada per a l'Activitat A4: corba de demanda i equilibri a 50,00 Hz, Llei de Joule i línies d'alta tensió, experiments al simulador Supply i dilema del traçat MAT (Total: 10 punts).</div>
+      </div>
+      <div style="text-align: right; font-size: 8pt; color: var(--text-muted); white-space: nowrap;">
+        Institut Escola Tramuntana<br>
+        <strong>Tecnologia / Física</strong>
+      </div>
+    </div>
+    <div class="student-fields">
+      <div class="student-field"><strong>Alumne/a:</strong> <div class="line"></div></div>
+      <div class="student-field"><strong>Grup:</strong> <div class="line"></div></div>
+      <div class="student-field"><strong>Data:</strong> <div class="line"></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- TASCA 1: DEMANDA, CONSUM I EQUILIBRI A 50,00 HZ                -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="task-header no-break">
+    <span>Tasca 1: Demanda, Consum i l'Equilibri a 50,00 Hz</span>
+    <span class="task-badge-pts">2,5 punts</span>
+  </div>
+
+  <div class="solution-block no-break">
+    <div class="solution-title">
+      <span>1.1. Freqüència i Deslastrament de Càrrega (Load Shedding)</span>
+      <span class="solution-points">1,00 pt</span>
+    </div>
+    <div class="step-box">
+      • Si la demanda supera la generació, el parell resistent magnètic frena els rotors i la freqüència cau per sota de 49,8 Hz.<br>
+      • Si arriba a 49,0 Hz, els relés de seguretat executen el <strong>deslastrament de càrrega</strong>: desconnecten quirúrgicament polígons industrials o subestacions senceres per reduir la demanda forçosament. És millor deixar un 10% del país sense llum que permetre que la freqüència caigui a 48 Hz i es trenquin les turbines de tot el continent.
+    </div>
+  </div>
+
+  <div class="solution-block no-break">
+    <div class="solution-title">
+      <span>1.2. Efecte Inèrcia i Xarxes amb Alta Renovables</span>
+      <span class="solution-points">0,75 pt</span>
+    </div>
+    <div class="step-box">
+      • Les turbines síncrones pesen tones i tenen inèrcia que resisteix canvis sobtats. Les plaques solars i molins tenen inversors que no aporten inèrcia física natural.<br>
+      • Amb un 90% de renovables, una petita fallada fa caure la freqüència molt més ràpid. Solucions: bateries amb electrònica formadora de xarxa (grid-forming), condensadors síncrons o bombament hidroelèctric.
+    </div>
+  </div>
+
+  <div class="solution-block no-break">
+    <div class="solution-title">
+      <span>1.3. Protocol de "Black Start" (Arrencada en Negre)</span>
+      <span class="solution-points">0,75 pt</span>
+    </div>
+    <div class="step-box">
+      • Després d'una apagada total (Blackout), les centrals clàssiques no tenen corrent per encendre les seves pròpies bombes auxiliars.<br>
+      • El <strong>Black Start</strong> s'inicia a les <strong>centrals hidroelèctriques d'alta muntanya</strong> (com les de la vall Fosca o Tavascan als Pirineus), que obren vàlvules mecàniques per gravetat i arrenquen amb un petit grup dièsel d'emergència, generant la primera "espurna" de tensió per anar reconnectant subestacions cap a les ciutats pas a pas.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- TASCA 2: LLEI DE JOULE I LÍNIES MAT                             -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="task-header no-break">
+    <span>Tasca 2: La Física del Transport Elèctric (Llei de Joule i Línies MAT)</span>
+    <span class="task-badge-pts">2,5 punts</span>
+  </div>
+
+  <div class="solution-block no-break">
+    <div class="solution-title">
+      <span>2.1. Transport a 25 kV (Mitja Tensió de distribució)</span>
+      <span class="solution-points">0,75 pt</span>
+    </div>
+    <div class="step-box">
+      • <strong>Intensitat:</strong> <span class="step-formula">I = P / V = 400.000.000 W / 25.000 V = 16.000 A</span><br>
+      • <strong>Pèrdues Joule:</strong> <span class="step-formula">P_pèrdua = I² · R = (16.000 A)² · 2 Ω = 256.000.000 · 2 = 512.000.000 W = 512 MW</span><br>
+      • <strong>Interpretació física:</strong> Les pèrdues de calor (512 MW) superen la pròpia energia que la central genera (400 MW). Això significa que tota l'energia es convertiria en calor abans d'arribar a destí, fonent i evaporant immediatament els cables conductors per sobreescalfament extrem.
+    </div>
+  </div>
+
+  <div class="solution-block no-break">
+    <div class="solution-title">
+      <span>2.2. Transport a 400 kV (Molt Alta Tensió - Línia MAT)</span>
+      <span class="solution-points">1,00 pt</span>
+    </div>
+    <div class="step-box">
+      • <strong>Intensitat:</strong> <span class="step-formula">I = P / V = 400.000.000 W / 400.000 V = 1.000 A</span><br>
+      • <strong>Pèrdues Joule:</strong> <span class="step-formula">P_pèrdua = I² · R = (1.000 A)² · 2 Ω = 1.000.000 · 2 = 2.000.000 W = 2 MW</span><br>
+      • <strong>Percentatge de pèrdues:</strong> <span class="step-formula">% pèrdua = (2 MW / 400 MW) · 100 = 0,5%</span> (rendiment de transport del 99,5%).<br>
+      • <strong>Factor de reducció:</strong> <span class="step-formula">512 MW / 2 MW = 256 vegades menys pèrdues!</span> Coincideix exactament amb <span class="step-formula">(400 kV / 25 kV)² = 16² = 256</span>. Elevar la tensió per un factor de 16 redueix les pèrdues pel quadrat d'aquest factor!
+    </div>
+  </div>
+
+  <div class="solution-block no-break">
+    <div class="solution-title">
+      <span>2.3. Funció de les Subestacions Transformadores (ST)</span>
+      <span class="solution-points">0,75 pt</span>
+    </div>
+    <div class="step-box">
+      • A 400.000 V la tensió és tan gegantina que l'aire s'ionitzaria, provocant arcs elèctrics mortals i la destrucció de qualsevol electrodomèstic de 230 V.<br>
+      • Per això cal una <strong>subestació transformadora elevadora</strong> a la central (puja de 20 kV a 400 kV per al viatge llarg) i <strong>subestacions reductores successives</strong> a l'entrada de comarques i ciutats (400 kV → 110 kV → 25 kV → 230 V a les casetes de barri) per garantir la seguretat dels ciutadans i dels equips.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- TASCA 3: SIMULADOR CATALUNYA SMART GRID (SUPPLY)               -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="task-header no-break">
+    <span>Tasca 3: Missió Pràctica al Simulador Catalunya Smart Grid (Supply)</span>
+    <span class="task-badge-pts">2,5 punts</span>
+  </div>
+
+  <div class="solution-block no-break">
+    <div class="solution-title">
+      <span>3.1. Experiment A: Subestacions com a Nodes Reguladors</span>
+      <span class="solution-points">0,75 pt</span>
+    </div>
+    <div class="step-box">
+      • Al simulador Supply, connectar un cable d'alta potència directe a la ciutat sense subestació provoca una <strong>sobretensió fatal o la saturació del nus</strong>, ja que les línies urbanes no suporten el cabal troncal sense un transformador que adeqüi la impedància i distribueixi el flux.<br>
+      • Les subestacions actuen com a <strong>rotondes elèctriques intel·ligents</strong> que regulen i protegeixen els ramals davant de curtcircuits.
+    </div>
+  </div>
+
+  <div class="solution-block no-break">
+    <div class="solution-title">
+      <span>3.2. Experiment B: La Corba de l'Ànec (Duck Curve)</span>
+      <span class="solution-points">1,00 pt</span>
+    </div>
+    <div class="step-box">
+      • <strong>A les 13:00 h:</strong> Excés de generació solar a Lleida. Solució: activar el bombament hidroelèctric per pujar aigua als embassaments superiors o exportar.<br>
+      • <strong>A les 20:45 h:</strong> La solar cau a 0 MW mentre el consum metropolità s'enfila al màxim nocturn. Cal activar d'immediat la <strong>hidroelèctrica turbinant (resposta en segons)</strong> i els <strong>cicles combinats de gas (resposta en pocs minuts)</strong> per evitar el col·lapse de potència.
+    </div>
+  </div>
+
+  <div class="solution-block no-break">
+    <div class="solution-title">
+      <span>3.3. Experiment C: Pressupost de CO₂ i Bombeig als Pirineus</span>
+      <span class="solution-points">0,75 pt</span>
+    </div>
+    <div class="step-box">
+      • El bombament als Pirineus funciona com una <strong>bateria hidràulica gegant</strong>: aprofita l'electricitat solar barata i neta de les hores centrals del dia per bombar aigua contra gravetat, i la deixa caure a les 21h per generar electricitat sense emetre ni un sol gram de CO₂.<br>
+      • Això evita encendre contínuament el gas fòssil i permet mantenir el comptador d'emissions del joc dins de la franja verda permesa.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- TASCA 4: EL DILEMA DEL CONSELLER/A                             -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="task-header no-break">
+    <span>Tasca 4: El Dilema del Conseller/a sobre el Traçat de la MAT</span>
+    <span class="task-badge-pts">2,5 punts</span>
+  </div>
+
+  <div class="solution-block no-break">
+    <div class="solution-title">
+      <span>Rúbrica de Valoració de la Decisió de Govern</span>
+      <span class="solution-points">Rigor tècnic (1,0 pt) + Trilema energètic (0,8 pt) + Contraarguments (0,7 pt)</span>
+    </div>
+    <div class="step-box">
+      • <strong>Si tria Opció A (Línia Aèria):</strong> Ha de justificar la urgència climàtica del tancament nuclear i el menor cost per al consumidor, proposant mesures de compensació ambiental i cànon paisatgístic als municipis afectats.<br>
+      • <strong>Si tria Opció B (Soterrament):</strong> Ha de reconèixer honestament que encarirà la factura de la llum o el deute públic i que el temps d'obra serà més llarg, però defensar la pau social i la preservació del patrimoni natural com a valors superiors.<br>
+      • <strong>Si tria Opció C (Descentralització):</strong> Ha d'explicar com pensa resoldre el dèficit de la gran indústria (port de Barcelona, Seat Martorell, química de Tarragona) i com finançarà els gigawatt-hora de bateries necessaris per a les nits sense vent.<br>
+      • <strong>Combinació Mixta (òptima):</strong> Soterrament en trams d'alt valor ecològic + línies aèries paral·leles a infraestructures existents (autopistes AP-7/AP-2) + màxim autoconsum urbà.
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

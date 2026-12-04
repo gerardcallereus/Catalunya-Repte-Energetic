@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bloc 6: Simulació de Govern i Síntesi Final — Catalunya: Repte Energètic</title>
+  <title>Bloc 4: Demanda, Distribució i Xarxa Elèctrica — Catalunya: Repte Energètic</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -956,9 +956,7 @@
 
   </style>
 </head>
-
 <body>
-
 
 <div class="block-nav-bar no-print">
   <div class="nav-brand">
@@ -969,12 +967,13 @@
     <a href="index.html" class="nav-btn secondary">🏠 Portada Web</a>
     <span class="nav-separator">|</span>
     <span style="font-size: 10px; color: #94a3b8; font-weight: 700; text-transform: uppercase;">Dossiers:</span>
-    <a href="dossier-bloc-1.html" class="nav-btn ">Bloc 1 (A1)</a>
-    <a href="dossier-bloc-2.html" class="nav-btn ">Bloc 2 (A2)</a>
-    <a href="dossier-bloc-3.html" class="nav-btn ">Bloc 3 (A3-A4)</a>
-    <a href="dossier-bloc-4.html" class="nav-btn ">Bloc 4 (A5-A6)</a>
-    <a href="dossier-bloc-5.html" class="nav-btn ">Bloc 5 (A7-A8)</a>
-    <a href="dossier-bloc-6.html" class="nav-btn active">Bloc 6 (A9-A10)</a>
+    <a href="dossier-bloc-1.html" class="nav-btn">Bloc 1</a>
+    <a href="dossier-bloc-2.html" class="nav-btn">Bloc 2</a>
+    <a href="dossier-bloc-3.html" class="nav-btn">Bloc 3</a>
+    <a href="dossier-bloc-4.html" class="nav-btn active">Bloc 4</a>
+    <a href="dossier-bloc-5.html" class="nav-btn">Bloc 5</a>
+    <a href="dossier-bloc-6.html" class="nav-btn">Bloc 6</a>
+    <a href="prova-blocs-1-3.html" class="nav-btn">📝 Prova</a>
     <span class="nav-separator">|</span>
     <span style="font-size: 10px; color: #34d399; font-weight: 700; text-transform: uppercase;">Autocorrecció:</span>
     <a href="autocorreccio-bloc-1.html" class="nav-btn">✅ Bloc 1</a>
@@ -983,239 +982,218 @@
     <a href="autocorreccio-bloc-4.html" class="nav-btn">✅ Bloc 4</a>
     <a href="autocorreccio-bloc-5.html" class="nav-btn">✅ Bloc 5</a>
     <a href="autocorreccio-bloc-6.html" class="nav-btn">✅ Bloc 6</a>
+    <a href="prova-blocs-1-3-solucions.html" class="nav-btn">✅ Prova</a>
   </div>
   <button class="print-action-btn" onclick="window.print()">🖨️ Imprimir aquest Bloc (PDF)</button>
 </div>
-
 
 <div class="page-wrapper">
 
   <div class="block-header-card no-break">
     <div class="block-header-top">
       <div>
-        <div class="block-badge">BLOC 6 · SIMULACIÓ I SÍNTESI · Activitats A9 i A10</div>
+        <div class="block-badge">BLOC 4 · DEMANDA I XARXA ELÈCTRICA · Activitat A4</div>
         <div class="block-header-title">Catalunya: Repte Energètic</div>
-        <div style="font-size: 12pt; font-weight: 700; color: var(--secondary); margin-bottom: 4px;">Bloc 6: Simulació de Govern i Síntesi Final</div>
-        <div class="block-header-desc">Liderar la transició energètica 2024-2030 al simulador complet com a Conseller/a de la Generalitat, registrar la partida i consolidar els aprenentatges amb l'autoavaluació final.</div>
+        <div style="font-size: 12pt; font-weight: 700; color: var(--secondary); margin-bottom: 4px;">Bloc 4: Demanda, Distribució i Xarxa Elèctrica (Smart Grid)</div>
+        <div class="block-header-desc">Equilibrar la producció amb la demanda a 50,00 Hz, entendre per què cal transportar l'electricitat a Molt Alta Tensió (Llei de Joule), operar la xarxa al simulador Supply i decidir el futur de les línies MAT.</div>
       </div>
       <div style="text-align: right; font-size: 8.5pt; color: var(--text-muted); white-space: nowrap;">
         Institut Escola Tramuntana<br>
-        <strong>Tecnologia - 4t d'ESO</strong>
+        <strong>Tecnologia</strong>
       </div>
     </div>
-    
     <div class="block-student-fields">
-      <div class="student-field">
-        <strong>Alumne/a:</strong>
-        <div class="line"></div>
+      <div class="student-field"><strong>Alumne/a:</strong><div class="line"></div></div>
+      <div class="student-field"><strong>Grup:</strong><div class="line"></div></div>
+      <div class="student-field"><strong>Data:</strong><div class="line"></div></div>
+    </div>
+  </div>
+
+<div class="activity">
+  <div class="act-header no-break">
+    <div class="act-number indigo">A4</div>
+    <div class="act-title-block">
+      <div class="act-title">Demanda, Transport a Alta Tensió i Control de la Xarxa Elèctrica</div>
+    </div>
+  </div>
+
+  <div class="context-box no-break">
+    <div class="box-title">⚡ Per què no n'hi ha prou amb generar electricitat?</div>
+    L'electricitat no es pot guardar fàcilment en grans dipòsits com l'aigua o el gas: <strong>tota l'energia que consumim s'ha de fabricar i transportar en el mateix segon</strong>. A més, si la transportéssim a baixa tensió des dels Pirineus o l'Ebre fins a Barcelona, gairebé tota l'energia es perdria escalfant els cables. En aquest bloc treballaràs amb la pestanya <strong>"Demanda, Distribució i Xarxa"</strong> de la web.
+  </div>
+
+  <!-- TASCA 1 -->
+  <div class="task-header">Tasca 1: Demanda, Consum i l'Equilibri a 50,00 Hz</div>
+
+  <div class="info-box blue no-break">
+    <div class="box-head">⚖️ La Llei d'Or de la Xarxa: Producció = Demanda en temps real</div>
+    A Europa, totes les centrals i cables funcionen sincronitzats a una freqüència de <strong>50,00 Hz</strong>:
+    <ul style="margin-bottom: 0; margin-top: 4px;">
+      <li><strong>Si Producció &gt; Demanda:</strong> Sobra energia, els alternadors s'acceleren i la freqüència puja per sobre de 50 Hz.</li>
+      <li><strong>Si Producció &lt; Demanda:</strong> Falta energia, la càrrega frena els alternadors i la freqüència baixa. Si cau per sota de <strong>49,0 Hz</strong>, les centrals es desconnecten per protegir-se i es produeix una apagada general (<em>Blackout</em>).</li>
+    </ul>
+  </div>
+
+  <p style="margin-left: 1rem;"><strong>a) Experimenta amb el simulador de Demanda i Consum de la web:</strong> Comprova què passa quan actives l'onada de calor o una nit sense vent, i explica com es pot mantenir l'equilibri entre producció i demanda:</p>
+  <div class="answer-box">
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+  </div>
+
+  <p style="margin-left: 1rem;"><strong>b) Deslastrament i arrencada autònoma (Black Start):</strong> Per què l'operador de la xarxa (REE) prefereix tallar la llum temporalment a un barri o fàbrica abans que la freqüència caigui sota 49 Hz? Quines centrals catalanes (pista: Pirineus) poden arrencar soles després d'una apagada total sense necessitar electricitat externa?</p>
+  <div class="answer-box">
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+  </div>
+
+  <!-- TASCA 2 -->
+  <div class="page-break"></div>
+  <div class="task-header">Tasca 2: La Física del Transport Elèctric (Llei de Joule i Línies MAT)</div>
+
+  <div class="info-box green no-break">
+    <div class="box-head">📐 Per què pugem la tensió fins a 400.000 V (400 kV)?</div>
+    Quan el corrent elèctric (<i>I</i>) circula per un cable amb resistència (<i>R</i>), part de l'energia es perd en forma de calor (<strong>Llei de Joule</strong>):
+    <ul style="margin-bottom: 0; margin-top: 4px;">
+      <li><strong>Intensitat de corrent:</strong> <i>I</i> = <i>P</i> &divide; <i>V</i> &nbsp;&nbsp; <em>(Potència en W &divide; Tensió en V = Amperes, A)</em></li>
+      <li><strong>Potència perduda en calor:</strong> <i>P</i><sub>pèrdua</sub> = <i>I</i><sup>2</sup> &middot; <i>R</i> &nbsp;&nbsp; <em>(En Watts, W. Recorda: 1 MW = 1.000.000 W)</em></li>
+    </ul>
+  </div>
+
+  <p style="margin-left: 1rem; margin-top: 8px;"><strong>Cas pràctic:</strong> Volem transportar <strong><i>P</i> = 400 MW (400.000.000 W)</strong> a través d'una línia de 100 km amb una resistència total de <strong><i>R</i> = 2 &Omega;</strong>.</p>
+
+  <p style="margin-left: 1rem;"><strong>a) Transport a Mitja Tensió (<i>V</i> = 25 kV = 25.000 V):</strong> Calcula la intensitat (<i>I</i>) i la potència perduda en calor (<i>P</i><sub>pèrdua</sub> en W i en MW):</p>
+  <div class="calc-box">
+    <strong>Intensitat (<i>I</i>):</strong><br><br>
+    <strong>Potència perduda en calor (<i>P</i><sub>pèrdua</sub>):</strong><br><br>
+  </div>
+
+  <p style="margin-left: 1rem;"><strong>b) Transport a Molt Alta Tensió - MAT (<i>V</i> = 400 kV = 400.000 V):</strong> Calcula ara la intensitat (<i>I</i>) i la potència perduda en calor (<i>P</i><sub>pèrdua</sub> en W i en MW):</p>
+  <div class="calc-box">
+    <strong>Intensitat (<i>I</i>):</strong><br><br>
+    <strong>Potència perduda en calor (<i>P</i><sub>pèrdua</sub>):</strong><br><br>
+  </div>
+
+  <p style="margin-left: 1rem;"><strong>c) Comparació i funció de les subestacions:</strong> Quina diferència has trobat entre transportar a 25 kV i a 400 kV? I si a 400 kV es perd tan poca energia, per què necessitem subestacions transformadores abans d'arribar als endolls de casa (230 V)?</p>
+  <div class="answer-box">
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+  </div>
+
+  <!-- TASCA 3 -->
+  <div class="page-break"></div>
+  <div class="task-header">Tasca 3: Missió Pràctica al Simulador "Catalunya Smart Grid (Supply)"</div>
+
+  <div class="context-box no-break">
+    <div class="box-title">🎮 Instruccions</div>
+    A la pestanya <strong>"Demanda, Distribució i Xarxa"</strong>, fes clic al botó <strong>🎮 Obrir el Joc</strong>. Connecta centrals, subestacions i ciutats intentant mantenir <strong>50,0 Hz</strong> sense superar el límit de CO₂.
+  </div>
+
+  <p style="margin-left: 1rem;"><strong>a) Experiment A — Connexió directa vs. Subestació:</strong> Què passa si intentes portar cables d'alta potència directament a una ciutat sense posar una subestació transformadora entremig?</p>
+  <div class="answer-box">
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+  </div>
+
+  <p style="margin-left: 1rem;"><strong>b) Experiment B — La "Corba de l'Ànec" (Cicle Dia/Nit):</strong> Observa què passa amb l'energia solar entre el migdia i el capvespre:</p>
+  <table class="no-break">
+    <thead>
+      <tr>
+        <th style="width: 22%;">Hora del Dia</th>
+        <th style="width: 38%;">Què passa a la xarxa?</th>
+        <th style="width: 40%;">Quina acció has fet per solucionar-ho?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>13:00 h (Migdia)</strong></td>
+        <td>Màxima radiació solar; hi ha excedent d'electricitat.</td>
+        <td style="height: 36px;"></td>
+      </tr>
+      <tr>
+        <td><strong>20:45 h (Vespre)</strong></td>
+        <td>El sol s'apaga i les llars consumeixen al màxim.</td>
+        <td style="height: 36px;"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="margin-left: 1rem;"><strong>c) Experiment C — Bombeig dels Pirineus i CO₂:</strong> Com has aprofitat la central hidroelèctrica reversible (bombeig) per actuar com una bateria gegant i evitar cremar massa gas natural?</p>
+  <div class="answer-box">
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+  </div>
+
+  <!-- TASCA 4 -->
+  <div class="page-break"></div>
+  <div class="task-header">Tasca 4: El Dilema del Conseller/a: El Traçat de les Línies d'Alta Tensió</div>
+
+  <div class="info-box rose no-break">
+    <div class="box-head">🏛️ Com portem 10.000 MW renovables des de Ponent i l'Ebre fins a Barcelona?</div>
+    La majoria d'energia renovable es produeix en comarques rurals, però el 70% del consum és a l'Àrea Metropolitana de Barcelona. Com a Conseller/a, analitza aquestes 3 opcions i tria la teva prioritat:
+  </div>
+
+  <div class="test-card no-break" style="margin-bottom: 8px; border-left: 4px solid var(--secondary);">
+    <div style="font-weight: 700; font-size: 9.2pt; color: var(--text-main); margin-bottom: 3px;">🦅 Opció A: Noves Línies Aèries MAT (400 kV)</div>
+    <p style="font-size: 8.3pt; color: var(--text-muted); line-height: 1.35; margin-bottom: 6px;">Torres d'alta tensió de 45 metres. És l'opció més barata (1 M€/km) i ràpida (2-3 anys), però provoca rebuig veïnal, impacte visual i risc per a les aus.</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+      <div style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 6px; padding: 6px 8px;">
+        <div style="font-weight: 700; font-size: 8.2pt; color: #047857; margin-bottom: 3px;">✅ Avantatges:</div>
+        <div class="answer-box" style="margin: 0;"><div class="answer-line"></div><div class="answer-line"></div></div>
       </div>
-      <div class="student-field">
-        <strong>Grup:</strong>
-        <div class="line"></div>
-      </div>
-      <div class="student-field">
-        <strong>Data:</strong>
-        <div class="line"></div>
+      <div style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 6px; padding: 6px 8px;">
+        <div style="font-weight: 700; font-size: 8.2pt; color: #b91c1c; margin-bottom: 3px;">⚠️ Inconvenients:</div>
+        <div class="answer-box" style="margin: 0;"><div class="answer-line"></div><div class="answer-line"></div></div>
       </div>
     </div>
   </div>
 
-
-<div class="activity">
-<div class="act-header no-break">
-      <div class="act-number blue">A9</div>
-      <div class="act-title-block">
-        <div class="act-title">El Gran Joc: Conseller/a durant 4 anys</div>
+  <div class="test-card no-break" style="margin-bottom: 8px; border-left: 4px solid var(--indigo);">
+    <div style="font-weight: 700; font-size: 9.2pt; color: var(--text-main); margin-bottom: 3px;">🚇 Opció B: Soterrament Complet sota Terra</div>
+    <p style="font-size: 8.3pt; color: var(--text-muted); line-height: 1.35; margin-bottom: 6px;">Enterrar totes les línies aprofitant autopistes i túnels. Té impacte visual zero i protegeix contra temporals, però costa entre 5 i 10 vegades més (encareix el rebut de la llum) i les avaries són molt lentes de reparar.</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+      <div style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 6px; padding: 6px 8px;">
+        <div style="font-weight: 700; font-size: 8.2pt; color: #047857; margin-bottom: 3px;">✅ Avantatges:</div>
+        <div class="answer-box" style="margin: 0;"><div class="answer-line"></div><div class="answer-line"></div></div>
+      </div>
+      <div style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 6px; padding: 6px 8px;">
+        <div style="font-weight: 700; font-size: 8.2pt; color: #b91c1c; margin-bottom: 3px;">⚠️ Inconvenients:</div>
+        <div class="answer-box" style="margin: 0;"><div class="answer-line"></div><div class="answer-line"></div></div>
       </div>
     </div>
+  </div>
 
-    <div class="context-box no-break">
-      <div class="box-title">🕹️ Per què simulem un mandat sencer de 4 anys?</div>
-      Arriba el repte definitiu: gestionar la política energètica de Catalunya al llarg de 16 trimestres. Aquesta simulació completa t'enfrontarà a crisis inesperades, canvis climàtics, limitacions de pressupost i fluctuacions en l'aprovació social. Aprendràs a dissenyar una estratègia a llarg termini per augmentar la potència renovable del país per sobre del 40%, evitant la bancarrota i el col·lapse polític, i posant a prova la teva capacitat d'anticipació i governança.
-    </div>
-
-    <div class="task-header">Tasca 1: Registre de partida del gran joc de simulació</div>
-
-    <div class="info-box green no-break">
-      <div class="box-head">🎮 Objectiu: No perdre la partida (Game Over evitable)</div>
-      Has de gestionar 4 anys (16 trimestres) com a Conseller/a. Perdràs si:
-      <ul>
-        <li>💸 El pressupost cau a <strong>0 M€</strong> (bancarrota)</li>
-        <li>😡 L'aprovació social baixa del <strong>15%</strong> (revolta)</li>
-        <li>🌡️ Superes el límit d'emissions de CO₂ al final del mandat (sanció UE)</li>
-      </ul>
-    </div>
-
-    <div class="info-box blue no-break" style="margin-bottom: 12px; background: #f0f9ff; border: 1.5px solid #0284c7;">
-      <div class="box-head">🔑 Codi de recuperació de la partida (Chromebook / Canvi d'equip)</div>
-      Apunta aquí el codi que et dóna el botó <strong>💾 Desar / Codi</strong> del simulador per si a la propera classe fas servir un altre dispositiu:<br>
-      <div style="margin-top: 6px; font-family: monospace; font-size: 11pt; padding: 6px 12px; border: 1.5px dashed #0284c7; background: #fff; border-radius: 6px; display: inline-block; min-width: 280px; letter-spacing: 1px;">
-        Codi: ________________________________________________
+  <div class="test-card no-break" style="margin-bottom: 10px; border-left: 4px solid var(--primary);">
+    <div style="font-weight: 700; font-size: 9.2pt; color: var(--text-main); margin-bottom: 3px;">🏡 Opció C: Autoconsum Urbà i Bateries (Sense Noves MAT)</div>
+    <p style="font-size: 8.3pt; color: var(--text-muted); line-height: 1.35; margin-bottom: 6px;">Omplir les teulades de les ciutats de plaques solars i bateries de barri. Redueix pèrdues de transport, però les teulades urbanes només cobreixen el 15-20% del consum i no poden alimentar grans fàbriques ni nits d'hivern.</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+      <div style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 6px; padding: 6px 8px;">
+        <div style="font-weight: 700; font-size: 8.2pt; color: #047857; margin-bottom: 3px;">✅ Avantatges:</div>
+        <div class="answer-box" style="margin: 0;"><div class="answer-line"></div><div class="answer-line"></div></div>
+      </div>
+      <div style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 6px; padding: 6px 8px;">
+        <div style="font-weight: 700; font-size: 8.2pt; color: #b91c1c; margin-bottom: 3px;">⚠️ Inconvenients:</div>
+        <div class="answer-box" style="margin: 0;"><div class="answer-line"></div><div class="answer-line"></div></div>
       </div>
     </div>
+  </div>
 
-    <table class="no-break">
-      <thead>
-        <tr>
-          <th>Trimestre</th>
-          <th>Pressupost (M€)</th>
-          <th>Aprovació ciutadania</th>
-          <th>Aprovació ecol.</th>
-          <th>Mix renovable %</th>
-          <th>Decisió clau presa</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>T1–T4 (Any 1)</td><td></td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>T5–T8 (Any 2)</td><td></td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>T9–T12 (Any 3)</td><td></td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>T13–T16 (Any 4)</td><td></td><td></td><td></td><td></td><td></td></tr>
-        <tr style="background:#f0fdf4; font-weight:700;">
-          <td><strong>FINAL</strong></td>
-          <td></td><td></td><td></td><td></td>
-          <td>☐ Victòria &nbsp; ☐ Game Over</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="task-header">Tasca 2: Anàlisi de la partida i decisions preses</div>
-    <p><strong>1.</strong> Quin ha estat el moment de més crisi durant la partida? Com l'has resolt?</p>
-    <div class="answer-box"><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
-    <p><strong>2.</strong> Quin tipus de centrals has construït majoritàriament? Quin ha estat el teu mix elèctric final?</p>
-    <div class="answer-box"><div class="answer-line"></div><div class="answer-line"></div></div>
-    <p><strong>3.</strong> Si poguessis tornar a jugar, qué canviaries en la teva estratègia del primer any?</p>
-    <div class="answer-box"><div class="answer-line"></div><div class="answer-line"></div></div>
-
-  </div><!-- /A9 -->
-
-  <!-- ══════════════════════════════════════════════════════════════ -->
-
-<div class="page-break"></div>
-<div class="activity">
-<div class="act-header no-break">
-      <div class="act-number">A10</div>
-      <div class="act-title-block">
-        <div class="act-title">Reflexió Final: Què he après?</div>
-      </div>
-    </div>
-
-    <div class="context-box no-break">
-      <div class="box-title">🎯 Per què reflexionem al final del projecte?</div>
-      L'aprenentatge no s'acaba quan es tanca el llibre, sinó quan penses sobre el que has viscut. En aquesta activitat de síntesi, avaluaràs els teus propis objectius assolits, reflexionaràs sobre les connexions entre energia, societat i tecnologia que has descobbert, i analitzaràs el teu propi poder com a ciutadà/ana per influir en la transició energètica. És el moment de consolidar les teves competències de pensament crític i metacognició.
-    </div>
-
-    <div class="task-header">Tasca 1: Autoavaluació d'objectius d'aprenentatge</div>
-    <table class="no-break">
-      <thead>
-        <tr>
-          <th>Objectiu</th>
-          <th>Ho sabia abans</th>
-          <th>Ho he après al projecte</th>
-          <th>Encara tinc dubtes</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Entendre la diferència entre MW (potència) i GWh (producció)</td>
-          <td>☐</td><td>☐</td><td>☐</td>
-        </tr>
-        <tr>
-          <td>Explicar el Trilema Energètic amb exemples reals</td>
-          <td>☐</td><td>☐</td><td>☐</td>
-        </tr>
-        <tr>
-          <td>Identificar els actors socials i els seus interessos en el debat energètic</td>
-          <td>☐</td><td>☐</td><td>☐</td>
-        </tr>
-        <tr>
-          <td>Entendre per qué la pobresa energètica és una injustícia social</td>
-          <td>☐</td><td>☐</td><td>☐</td>
-        </tr>
-        <tr>
-          <td>Explicar com les polítiques públiques afecten el sistema elèctric</td>
-          <td>☐</td><td>☐</td><td>☐</td>
-        </tr>
-        <tr>
-          <td>Argumentar i defensar una posició en un debat complex</td>
-          <td>☐</td><td>☐</td><td>☐</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="task-header">Tasca 2: Preguntes de síntesi final</div>
-
-    <p><strong>1.</strong> Si haguessis de resumir en 3 frases el que has après en aquest projecte, quines serien?</p>
+  <div class="no-break">
+    <p style="font-size: 9pt; margin-bottom: 4px;"><strong>🏛️ Veredicte del Conseller/a:</strong> Trio implementar l'<strong>Opció [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</strong>. Justifica com equilibraràs el cost, el medi ambient i l'acceptació del territori:</p>
     <div class="answer-box">
-      <div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div>
+      <div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div>
     </div>
+  </div>
 
-    <p><strong>2.</strong> Quina activitat t'ha resultat més interessant i per qué?</p>
-    <div class="answer-box"><div class="answer-line"></div><div class="answer-line"></div></div>
-
-    <p><strong>3.</strong> Si tu fossis realment el/la Conseller/a, quina seria la primera mesura que prendries? Justifica-ho:</p>
-    <div class="answer-box"><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
-
-    <p><strong>4.</strong> Creus que com a ciutadà/ana tens poder per influir en la transició energètica? Qué pots fer tu concretament?</p>
-    <div class="answer-box"><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
-
-    <hr>
-
-    <div class="info-box green no-break">
-      <div class="box-head">📝 Rúbrica d'Autoavaluació Final (per al professor/a)</div>
-      <table class="rubric">
-        <thead>
-          <tr>
-            <th>Criteri</th>
-            <th>Excel·lent (4)</th>
-            <th>Satisfactori (3)</th>
-            <th>En progrés (2)</th>
-            <th>Insuficient (1)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Comprensió conceptual</strong></td>
-            <td>Explica MW/GWh, trilema, pobresa energètica i PLATER amb precisió i exemples</td>
-            <td>Explica correctament la majoria dels conceptes del projecte</td>
-            <td>Entén els conceptes bàsics de transició però comet errors significatius</td>
-            <td>No demostra comprensió dels conceptes clau energètics</td>
-          </tr>
-          <tr>
-            <td><strong>Pensament crític</strong></td>
-            <td>Argumenta amb dades de consum i espai, reconeix la complexitat i el dilema territorial</td>
-            <td>Argumenta amb raons sòlides i recolzat en dades del dossier</td>
-            <td>Presenta arguments simples o poc fonamentats en fets</td>
-            <td>No argumenta ni justifica les seves valoracions i opinions</td>
-          </tr>
-          <tr>
-            <td><strong>Participació al debat</strong></td>
-            <td>Defensa el rol assignat amb dades del cas; escolta, debat i formula consensos</td>
-            <td>Participa activament al debat de l'aeroport i el mini-joc</td>
-            <td>Participa de forma passiva, breu o sense dades</td>
-            <td>No participa al debat o no col·labora amb el grup</td>
-          </tr>
-          <tr>
-            <td><strong>Coherència del pla</strong></td>
-            <td>El pla de polítiques (A7) i territorial (A8) tenen coherència i justifiquen les renúncies</td>
-            <td>El pla de polítiques és coherent però falta justificar els impactes territorials</td>
-            <td>El pla de transició és arbitrari o sense justificació clara</td>
-            <td>No dissenya el pla de polítiques o no és realista</td>
-          </tr>
-          <tr>
-            <td><strong>Dossier complet</strong></td>
-            <td>Totes les activitats A1–A10 completades amb respostes riques i de qualitat</td>
-            <td>La majoria d'activitats completades adequadament</td>
-            <td>Dossier incomplet, amb algunes tasques sense respondre</td>
-            <td>Dossier pràcticament buit o respostes sense contingut real</td>
-          </tr>
-        </tbody>
-      </table>
-      <br>
-      <p style="font-size:9pt;"><strong>Puntuació total: ______ / 20</strong> &nbsp;&nbsp; <strong>Qualificació: ____________</strong> &nbsp;&nbsp; <strong>Signatura professor/a: ____________________</strong></p>
-    </div>
-
-  </div><!-- /A10 -->
-
+</div><!-- /A4 -->
 </div><!-- /page-wrapper -->
 </body>
 </html>

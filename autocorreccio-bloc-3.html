@@ -16,21 +16,16 @@
       --text-muted: #475569;
       --bg: #f8fafc;
       --border: #cbd5e1;
-      --correct: #4f46e5;
-      --correct-bg: #eef2ff;
-      --correct-border: #c7d2fe;
+      --correct: #059669;
+      --correct-bg: #ecfdf5;
+      --correct-border: #a7f3d0;
       --warn-bg: #fffbeb;
       --warn-border: #fde68a;
       --danger-bg: #fef2f2;
       --danger-border: #fecaca;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-font-smoothing: antialiased;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -98,8 +93,8 @@
     }
     .nav-tag {
       font-size: 9.5px;
-      background: rgba(79, 70, 229, 0.3);
-      color: #a5b4fc;
+      background: rgba(5, 150, 105, 0.3);
+      color: #6ee7b7;
       padding: 2px 6px;
       border-radius: 4px;
       text-transform: uppercase;
@@ -122,12 +117,12 @@
       transition: all 0.2s;
     }
     .nav-btn:hover { background: rgba(255,255,255,0.2); color: #fff; }
-    .nav-btn.active { background: #4f46e5; color: #fff; font-weight: 700; }
+    .nav-btn.active { background: #059669; color: #fff; font-weight: 700; }
     .nav-btn.secondary { background: rgba(2, 132, 199, 0.2); color: #7dd3fc; }
     .nav-separator { color: #475569; font-size: 11px; margin: 0 2px; }
     
     .print-action-btn {
-      background: #4f46e5;
+      background: #059669;
       color: #fff;
       border: none;
       padding: 5px 12px;
@@ -139,14 +134,13 @@
       align-items: center;
       gap: 5px;
     }
-    .print-action-btn:hover { background: #4338ca; }
+    .print-action-btn:hover { background: #047857; }
 
-    /* ─── HEADER CARDS ─── */
+    /* ─── ENCAPÇALAMENT DE PÀGINA ─── */
     .header-card {
-      border: 1.5px solid var(--border);
-      border-top: 4px solid var(--correct);
-      border-radius: 8px;
-      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
       margin-bottom: 10px;
       background: #ffffff;
     }
@@ -263,20 +257,48 @@
     .step-box strong { color: var(--text-main); }
     .step-formula {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      color: #4338ca;
+      color: #047857;
       font-weight: 700;
-      background: #e0e7ff;
+      background: #d1fae5;
       padding: 1px 4px;
       border-radius: 3px;
     }
-    .error-box {
-      background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
+
+    /* ─── DECISIÓ DEL CONSELLER ─── */
+    .option-card {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 9px;
+      margin-bottom: 6px;
+      background: #ffffff;
+      font-size: 7.9pt;
+    }
+    .option-card-title {
+      font-weight: 700;
+      font-size: 8.4pt;
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 3px;
+    }
+    .pros-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
       border-radius: 4px;
-      padding: 4px 8px;
-      margin-top: 4px;
-      font-size: 7.6pt;
-      color: #991b1b;
+      padding: 4px 6px;
+      font-size: 7.5pt;
+    }
+    .cons-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 4px;
+      padding: 4px 6px;
+      font-size: 7.5pt;
     }
 
     /* ─── TAULES COMPACTES ─── */
@@ -300,9 +322,9 @@
       line-height: 1.3;
     }
     .ans-highlight {
-      background: #eef2ff;
+      background: #ecfdf5;
       font-weight: 700;
-      color: #3730a3;
+      color: #047857;
     }
   </style>
 </head>
@@ -318,12 +340,13 @@
     <a href="index.html" class="nav-btn secondary">🏠 Portada Web</a>
     <span class="nav-separator">|</span>
     <span style="font-size: 10px; color: #94a3b8; font-weight: 700; text-transform: uppercase;">Dossiers:</span>
-    <a href="dossier-bloc-1.html" class="nav-btn">Bloc 1 (A1)</a>
-    <a href="dossier-bloc-2.html" class="nav-btn">Bloc 2 (A2)</a>
-    <a href="dossier-bloc-3.html" class="nav-btn">Bloc 3 (A3-A4)</a>
-    <a href="dossier-bloc-4.html" class="nav-btn">Bloc 4 (A5-A6)</a>
-    <a href="dossier-bloc-5.html" class="nav-btn">Bloc 5 (A7-A8)</a>
-    <a href="dossier-bloc-6.html" class="nav-btn">Bloc 6 (A9-A10)</a>
+    <a href="dossier-bloc-1.html" class="nav-btn">Bloc 1</a>
+    <a href="dossier-bloc-2.html" class="nav-btn">Bloc 2</a>
+    <a href="dossier-bloc-3.html" class="nav-btn">Bloc 3</a>
+    <a href="dossier-bloc-4.html" class="nav-btn">Bloc 4</a>
+    <a href="dossier-bloc-5.html" class="nav-btn">Bloc 5</a>
+    <a href="dossier-bloc-6.html" class="nav-btn">Bloc 6</a>
+    <a href="prova-blocs-1-3.html" class="nav-btn">📝 Prova</a>
     <span class="nav-separator">|</span>
     <span style="font-size: 10px; color: #34d399; font-weight: 700; text-transform: uppercase;">Autocorrecció:</span>
     <a href="autocorreccio-bloc-1.html" class="nav-btn">✅ Bloc 1</a>
@@ -332,6 +355,7 @@
     <a href="autocorreccio-bloc-4.html" class="nav-btn">✅ Bloc 4</a>
     <a href="autocorreccio-bloc-5.html" class="nav-btn">✅ Bloc 5</a>
     <a href="autocorreccio-bloc-6.html" class="nav-btn">✅ Bloc 6</a>
+    <a href="prova-blocs-1-3-solucions.html" class="nav-btn">✅ Prova</a>
   </div>
   <button class="print-action-btn" onclick="window.print()">🖨️ Imprimir Autocorrecció (PDF)</button>
 </div>
@@ -343,12 +367,12 @@
     <div class="header-top">
       <div>
         <div class="header-badge">GUIA D'AUTOCORRECCIÓ I AUTOAVALUACIÓ · BLOC 3</div>
-        <div class="header-title">El Sistema Elèctric Català: Catàleg de Centrals i Balanç de Xarxa</div>
-        <div class="header-desc">Pauta d'autoavaluació per a les Activitats A3 (tecnologies de generació, potència vs energia i mix 2023) i A4 (experiments amb el simulador de xarxa, estabilitat i corba de demanda) sobre 10 punts.</div>
+        <div class="header-title">El Sistema Elèctric Català: Catàleg de Centrals Elèctriques</div>
+        <div class="header-desc">Pauta d'autoavaluació per a l'Activitat A3: Potència vs Energia i Hores Equivalents (Tasca 1), Rendiment Térmic (Tasca 2), Impacte de la Sequera en el CO₂ (Tasca 3) i Dilema del Relleu Nuclear (Tasca 4) (Total: 10 punts).</div>
       </div>
       <div style="text-align: right; font-size: 8pt; color: var(--text-muted); white-space: nowrap;">
         Institut Escola Tramuntana<br>
-        <strong>Tecnologia - 4t d'ESO</strong>
+        <strong>Tecnologia</strong>
       </div>
     </div>
     <div class="student-fields">
@@ -359,236 +383,164 @@
   </div>
 
   <!-- ══════════════════════════════════════════════════════════════ -->
-  <!-- ACTIVITAT A3: LES CENTRALS DE CATALUNYA                        -->
+  <!-- TASCA 1: POTÈNCIA, ENERGIA I HORES EQUIVALENTS                 -->
   <!-- ══════════════════════════════════════════════════════════════ -->
-  
   <div class="task-header no-break">
-    <span>A3 · Tasca 1: Taula Comparativa de les Tecnologies de Generació Elèctrica</span>
-    <span class="task-badge-pts">2,0 punts</span>
+    <span>Tasca 1: Potència (MW), Energia Produïda (GWh) i Hores de Funcionament</span>
+    <span class="task-badge-pts">2,5 punts</span>
   </div>
 
   <div class="solution-block no-break">
     <div class="solution-title">
-      <span>Dades Oficials del Catàleg i Identificació d'Inconvenients</span>
-      <span class="solution-points">6 tecnologies &times; ~0,33 pt = 2,00 pts</span>
+      <span>1a) Hores equivalents a l'any (h_eq = E ÷ P) i 1b) Factor de capacitat (% d'ús anual)</span>
+      <span class="solution-points">1a (0,60 pt) + 1b (0,60 pt) = 1,20 pts</span>
     </div>
     <table>
       <thead>
         <tr>
-          <th>Tecnologia</th>
-          <th style="text-align:center;">MW instal·lats</th>
-          <th style="text-align:center;">GWh/any reals</th>
-          <th style="text-align:center;">Hores equiv.</th>
-          <th style="text-align:center;">CO₂ (g/kWh)</th>
-          <th>Principal inconvenient tècnic / ambiental</th>
+          <th>Central Elèctrica</th>
+          <th style="text-align:center;">Potència (P)</th>
+          <th style="text-align:center;">Energia anual (E)</th>
+          <th style="text-align:center;">1a) Hores equiv. (h_eq)</th>
+          <th style="text-align:center;">1b) % d'ús (h_eq ÷ 8.760)</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>☢️ Nuclear</strong></td>
-          <td style="text-align:center;">3.000</td>
-          <td style="text-align:center;">24.000</td>
-          <td style="text-align:center;">~8.000 h</td>
-          <td style="text-align:center;">~12</td>
-          <td>Residus radioactius d'alta activitat; cost i lentitud de desmantellament; risc sever en cas d'accident.</td>
+          <td><strong>☢️ Central Nuclear d'Ascó I i II</strong></td>
+          <td style="text-align:center;">2.060 MW</td>
+          <td style="text-align:center;">16.480.000 MWh</td>
+          <td style="text-align:center;" class="ans-highlight">8.000 h</td>
+          <td style="text-align:center;" class="ans-highlight">91,3%</td>
         </tr>
         <tr>
-          <td><strong>🔥 Cicle Combinat (Gas)</strong></td>
-          <td style="text-align:center;" class="ans-highlight">3.600</td>
-          <td style="text-align:center;" class="ans-highlight">9.000</td>
-          <td style="text-align:center;" class="ans-highlight">~2.500 h</td>
-          <td style="text-align:center;">~490</td>
-          <td>Emissions elevades de CO₂; dependència del preu internacional del metà i vulnerabilitat geopolítica.</td>
+          <td><strong>💨 Parc Eòlic mitjà (Terra Alta)</strong></td>
+          <td style="text-align:center;">50 MW</td>
+          <td style="text-align:center;">115.000 MWh</td>
+          <td style="text-align:center;" class="ans-highlight">2.300 h</td>
+          <td style="text-align:center;" class="ans-highlight">26,3%</td>
         </tr>
         <tr>
-          <td><strong>💧 Hidroelèctrica</strong></td>
-          <td style="text-align:center;" class="ans-highlight">2.050</td>
-          <td style="text-align:center;" class="ans-highlight">3.200</td>
-          <td style="text-align:center;" class="ans-highlight">~1.560 h</td>
-          <td style="text-align:center;">~24</td>
-          <td>Molt dependent de la pluja (greument afectada per sequeres); impacte ecològic en cabals fluvials.</td>
-        </tr>
-        <tr>
-          <td><strong>💨 Eòlica Terrestre</strong></td>
-          <td style="text-align:center;" class="ans-highlight">1.350</td>
-          <td style="text-align:center;" class="ans-highlight">2.500</td>
-          <td style="text-align:center;" class="ans-highlight">~1.850 h</td>
-          <td style="text-align:center;">~11</td>
-          <td>Intermitència (depèn del vent); rebuig veïnal i impacte paisatgístic/fauna; necessita xarxes de transport.</td>
-        </tr>
-        <tr>
-          <td><strong>☀️ Solar Fotovoltaica</strong></td>
-          <td style="text-align:center;" class="ans-highlight">1.800</td>
-          <td style="text-align:center;" class="ans-highlight">2.100</td>
-          <td style="text-align:center;" class="ans-highlight">~1.167 h</td>
-          <td style="text-align:center;">~45</td>
-          <td>No produeix de nit; rendiment variable per nuvolositat; ocupa grans superfícies de terreny o cobertes.</td>
-        </tr>
-        <tr>
-          <td><strong>🌿 Biomassa</strong></td>
-          <td style="text-align:center;" class="ans-highlight">330</td>
-          <td style="text-align:center;" class="ans-highlight">2.000</td>
-          <td style="text-align:center;" class="ans-highlight">~6.000 h</td>
-          <td style="text-align:center;">~230</td>
-          <td>Emissió de partícules en combustió; logística de recollida de fusta o purins; limitació del recurs local.</td>
+          <td><strong>☀️ Parc Solar Fotovoltaic (Segrià)</strong></td>
+          <td style="text-align:center;">50 MW</td>
+          <td style="text-align:center;">85.000 MWh</td>
+          <td style="text-align:center;" class="ans-highlight">1.700 h</td>
+          <td style="text-align:center;" class="ans-highlight">19,4%</td>
         </tr>
       </tbody>
     </table>
-  </div>
-
-  <div class="task-header no-break">
-    <span>A3 · Tasca 2: Preguntes d'Anàlisi de Rendiment, Factor de Capacitat i Substitució</span>
-    <span class="task-badge-pts">1,5 punts (3 &times; 0,50 pt)</span>
-  </div>
-
-  <div class="solution-block no-break">
-    <div class="solution-title">
-      <span>Criteris de Valoració de les 3 Preguntes d'Enginyeria Elèctrica</span>
-      <span class="solution-points">0,50 pt per cada resposta raonada</span>
-    </div>
     <div class="step-box">
-      <strong>1. Analogia del cotxe (Potència en MW vs Energia en GWh):</strong><br>
-      • Els <span class="step-formula">MW</span> representen la <em>velocitat punta</em> (quanta energia pot donar en un instant). Els <span class="step-formula">GWh</span> són els <em>quilòmetres totals recorreguts</em> en un any.<br>
-      • La nuclear té menys potència punta (3.000 MW vs 3.600 MW del gas) però circula <strong>8.000 hores a l'any</strong> (gairebé ininterrompuda), mentre que el gas només arrenca <strong>2.500 hores/any</strong> com a backup. Per això la nuclear genera gairebé el triple d'energia (24.000 vs 9.000 GWh).
-    </div>
-    <div class="step-box">
-      <strong>2. Interpretació del rendiment solar (22%):</strong><br>
-      • No és un defecte tecnològic: reflecteix el cicle natural de 24 hores (la meitat del dia és de nit i la radiació màxima dura unes hores).<br>
-      • Els seus avantatges compensen el factor d'utilització: cost de plaques reduït en un 90%, zero emissions, generació a les hores diürnes de consum i facilitat d'instal·lació en teulades.
-    </div>
-    <div class="step-box">
-      <strong>3. El repte de substituir 24.000 GWh nuclears:</strong><br>
-      • Mostra una combinació tècnicament viable: multiplicar per 3 l'eòlica (+7.500 GWh), quadruplicar la solar (+8.400 GWh), eòlica marina (+3.500 GWh), biomassa (+2.000 GWh) i interconnexió internacional (+2.600 GWh).<br>
-      • Destaca que el veritable repte és l'<strong>emmagatzematge massiu</strong> per suplir la nit i els dies en calma.
-    </div>
-  </div>
-
-  <div class="task-header no-break">
-    <span>A3 · Tasca 3: Mix de Generació 2023, CO₂ i Impacte de la Sequera</span>
-    <span class="task-badge-pts">1,5 punts</span>
-  </div>
-
-  <div class="solution-block no-break">
-    <div class="solution-title">
-      <span>Procediment Matemàtic de les Preguntes 4 i 5</span>
-      <span class="solution-points">Pregunta 4 (0,75 pt) + Pregunta 5 (0,75 pt)</span>
-    </div>
-    <div class="step-box">
-      <strong>Pregunta 4: Percentatge de generació elèctrica catalana lliure d'emissions directes de CO₂ (2023):</strong><br>
-      • Fonts lliures de CO₂: Nuclear (59,6%) + Eòlica (7,4%) + Hidroelèctrica (6,2%) + Solar FV (3,7%).<br>
-      • Càlcul: <span class="step-formula">59,6% + 7,4% + 6,2% + 3,7% = 76,9%</span> (aprox. <strong>77%</strong> del total català lliure de CO₂).<br>
-      • <em>Comprensió clau:</em> La paradoxa de Catalunya és que el 77% de l'electricitat no emet CO₂, però el 60% d'aquest mèrit prové de la nuclear.
-    </div>
-    <div class="step-box">
-      <strong>Pregunta 5: Caiguda de la producció hidroelèctrica per la sequera i impacte al Trilema:</strong><br>
-      • Producció hidroelèctrica mitjana normal: 4.500 GWh. Producció 2023: 2.378 GWh (o ~2.498 GWh segons taula).<br>
-      • Caiguda percentual: <span class="step-formula">(4.500 - 2.378) / 4.500 &times; 100 = 47,15%</span> de caiguda (gairebé es redueix a la meitat!).<br>
-      • <em>Compensació i efecte al Trilema:</em> Aquesta pèrdua d'aigua s'ha de cobrir cremant més gas als <strong>Cicles Combinats</strong>. Això perjudica la <em>Sostenibilitat</em> (augmenten les emissions de CO₂) i la <em>Competitivitat</em> (el gas és més car que l'aigua), tot i que salva la <em>Seguretat de Subministrament</em>.
+      • <strong>1c) Parcs necessaris per substituir Ascó (16.480 GWh/any) (0,70 pt):</strong><br>
+      &nbsp;&nbsp;– <strong>Parcs Eòlics (50 MW · 115 GWh/any):</strong> <span class="step-formula">16.480 ÷ 115 = 143,3 → 144 parcs eòlics</span> · Potència total: <span class="step-formula">144 × 50 MW = 7.200 MW</span> (o 7.165 MW sense arrodonir).<br>
+      &nbsp;&nbsp;– <strong>Parcs Solars (50 MW · 85 GWh/any):</strong> <span class="step-formula">16.480 ÷ 85 = 193,9 → 194 parcs solars</span> · Potència total: <span class="step-formula">194 × 50 MW = 9.700 MW</span> (o 9.694 MW sense arrodonir).<br>
+      • <strong>1d) Pensa-hi: El parany de confondre Potència amb Energia (0,60 pt):</strong><br>
+      &nbsp;&nbsp;1. L'afirmació és incorrecta perquè <strong>potència (MW) no és el mateix que energia (GWh)</strong>: 2.060 MW solars només produeixen unes 1.700 h/any (~3.502 GWh), menys d'una quarta part que Ascó (8.000 h/any, 16.480 GWh).<br>
+      &nbsp;&nbsp;2. A les 21:00 h d'un vespre d'hivern és fosc (0 MW solars): sense emmagatzematge (bateries o bombament) ni altres centrals de suport, hi hauria una apagada elèctrica.
     </div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════════════ -->
-  <!-- ACTIVITAT A4: SIMULADOR DE XARXA I CORBA DE CÀRREGA            -->
+  <!-- TASCA 2: RENDIMENT ENERGÈTIC I PÈRDUES TÈRMIQUES                -->
   <!-- ══════════════════════════════════════════════════════════════ -->
-
   <div class="task-header no-break">
-    <span>A4 · Tasca 1: Experiments Guiats amb el Simulador Interactiu de Xarxa</span>
-    <span class="task-badge-pts">2,0 punts</span>
+    <span>Tasca 2: Rendiment de les Centrals (η) i Energia Perduda en Calor</span>
+    <span class="task-badge-pts">2,5 punts</span>
   </div>
 
   <div class="solution-block no-break">
     <div class="solution-title">
-      <span>Interpretació de Balanços, Dèficits i Impacte Econòmic</span>
-      <span class="solution-points">4 experiments &times; 0,50 pt = 2,00 pts</span>
+      <span>Càlculs de Rendiment (2a–2c) i Reflexió sobre Refrigeració i Aigua (2d)</span>
+      <span class="solution-points">2a (0,60 pt) + 2b (0,60 pt) + 2c (0,60 pt) + 2d (0,70 pt)</span>
     </div>
-    <table>
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Configuració Estudiada</th>
-          <th style="text-align:center;">Producció (MW)</th>
-          <th style="text-align:center;">Demanda (MW)</th>
-          <th style="text-align:center;">Balanç de Potència</th>
-          <th>Impacte Financer i Operatiu</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>1</strong></td>
-          <td>Q2 Normal, totes actives, Demanda 7.000 MW</td>
-          <td style="text-align:center;">~8.200 MW</td>
-          <td style="text-align:center;">7.000 MW</td>
-          <td style="text-align:center; color:#047857; font-weight:700;">+1.200 MW (Excedent)</td>
-          <td>Ingressos per exportació d'electricitat a xarxes veïnes.</td>
-        </tr>
-        <tr>
-          <td><strong>2</strong></td>
-          <td>Q2 Tòrrid, totes actives, Demanda 7.000 MW</td>
-          <td style="text-align:center;">~7.900 MW</td>
-          <td style="text-align:center;">8.400 MW</td>
-          <td style="text-align:center; color:#b91c1c; font-weight:700;">-500 MW (Dèficit)</td>
-          <td>Cal importar energia cara per cobrir els aires condicionats.</td>
-        </tr>
-        <tr>
-          <td><strong>3</strong></td>
-          <td>Q2 Normal, Nuclear inactiva, Demanda 7.000 MW</td>
-          <td style="text-align:center;">~5.200 MW</td>
-          <td style="text-align:center;">7.000 MW</td>
-          <td style="text-align:center; color:#b91c1c; font-weight:700;">-1.800 MW (Dèficit crític)</td>
-          <td>Risc greu de black-out o despesa astronòmica d'importació.</td>
-        </tr>
-        <tr>
-          <td><strong>4</strong></td>
-          <td>Q3 DANA, totes actives, Demanda 6.500 MW</td>
-          <td style="text-align:center;">~7.100 MW</td>
-          <td style="text-align:center;">6.500 MW</td>
-          <td style="text-align:center; color:#047857; font-weight:700;">+600 MW (Excedent)</td>
-          <td>Producció hidràulica al màxim; solar enfonsada per nuvolositat.</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="step-box">
+      • <strong>2a) Central de Gas (Cicle Combinat del Besòs, η = 55%):</strong><br>
+      Electricitat útil: <span class="step-formula">20.000 MWh × 0,55 = 11.000 MWh</span> · Energia perduda en calor: <span class="step-formula">20.000 − 11.000 = 9.000 MWh</span>.<br>
+      • <strong>2b) Central Nuclear (Ascó, η = 33%):</strong><br>
+      Potència elèctrica útil: <span class="step-formula">3.000 MW × 0,33 = 990 MW</span> · Calor residual evacuada: <span class="step-formula">3.000 − 990 = 2.010 MW</span>.<br>
+      • <strong>2c) Central Hidroelèctrica (Pirineus, η = 88%):</strong><br>
+      Electricitat útil: <span class="step-formula">1.000 MWh × 0,88 = 880 MWh</span> · Pèrdua per fregament: <span class="step-formula">1.000 − 880 = 120 MWh</span>.<br>
+      • <strong>2d) Pensa-hi: La calor perduda i l'aigua dels rius:</strong><br>
+      &nbsp;&nbsp;1. La calor sobrant (67%) s'evacua a l'ambient mitjançant torres de refrigeració i aigua captada del riu Ebre per condensar el vapor de la turbina.<br>
+      &nbsp;&nbsp;2. La solar fotovoltaica i l'eòlica no fan servir vapor ni necessiten aigua per refredar-se, per això no pateixen restriccions en èpoques de sequera.
+    </div>
   </div>
 
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- TASCA 3: SEQUERA A CATALUNYA I CO2                             -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
   <div class="task-header no-break">
-    <span>A4 · Tasca 2: Reflexió sobre la Gestió i Estabilitat de la Xarxa</span>
-    <span class="task-badge-pts">1,5 punts (2 &times; 0,75 pt)</span>
+    <span>Tasca 3: Sequera i Emissions: Com la Manca d'Aigua Fa Pujar el CO₂</span>
+    <span class="task-badge-pts">2,5 punts</span>
   </div>
 
   <div class="solution-block no-break">
     <div class="solution-title">
-      <span>Criteris de Correcció de les 2 Preguntes de Gestió Elèctrica</span>
-      <span class="solution-points">0,75 pt per resposta completa</span>
+      <span>Càlcul de l'Impacte de la Sequera (2023) i Cercle Viciós</span>
+      <span class="solution-points">3a (0,60 pt) + 3b (0,90 pt) + Pensa-hi (1,00 pt)</span>
     </div>
     <div class="step-box">
-      <strong>Reflexió 1 (L'experiment més revelador):</strong><br>
-      • La resposta excel·lent destaca l'<strong>Experiment 3 (sense nuclear)</strong>: evidencia que apagar la nuclear sense tenir prèviament un parc renovable gegant i bateries instal·lades aboca Catalunya a un dèficit immediat de quasi 2.000 MW, amb risc de talls elèctrics o factures desorbitades.
-    </div>
-    <div class="step-box">
-      <strong>Reflexió 2 (Escenari de cost màxim d'importació i solucions):</strong><br>
-      • El cost es dispara quan coincideix <em>alta demanda</em> (onada de calor/fred) amb <em>baixa renovable</em> (sequera o calma eòlica) i fallades de centrals de base.<br>
-      • Les solucions tècniques imprescindibles són: (1) Emmagatzematge per bombament hidràulic i bateries; (2) Reducció de puntes amb gestió de la demanda i aïllament d'edificis; (3) Interconnexions d'alta capacitat.
+      • <strong>3a) Electricitat neta que va faltar per la sequera:</strong> <span class="step-formula">4.500 − 2.498 = 2.002 GWh</span>.<br>
+      • <strong>3b) Emissions extra de CO₂ amb gas natural (450 t CO₂/GWh):</strong> <span class="step-formula">2.002 GWh × 450 t/GWh = 900.900 tones de CO₂</span> (gairebé 1 milió de tones extra).<br>
+      • <strong>Pensa-hi: El cercle viciós del canvi climàtic:</strong><br>
+      &nbsp;&nbsp;1. Canvi climàtic → sequeres → menys aigua als pantans → menys hidroelèctrica → s'encén més gas → més CO₂ → més escalfament global.<br>
+      &nbsp;&nbsp;2. Les plaques solars no depenen de la pluja i, combinades amb bateries (o bombament), permeten guardar energia del dia per cobrir la demanda nocturna sense cremar gas fòssil.
     </div>
   </div>
 
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- TASCA 4: EL DILEMA DEL CONSELLER/A                             -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
   <div class="task-header no-break">
-    <span>A4 · Tasca 3: Anàlisi de la Corba de Càrrega Diària a Catalunya</span>
-    <span class="task-badge-pts">1,5 punts</span>
+    <span>Tasca 4: Presa de decisions: Tu ets el/la Conseller/a</span>
+    <span class="task-badge-pts">2,5 punts</span>
   </div>
 
   <div class="solution-block no-break">
     <div class="solution-title">
-      <span>Diferències Estacionals i el Repte del Desacoblament Solar</span>
-      <span class="solution-points">Pregunta 3 (0,75 pt) + Pregunta 4 (0,75 pt)</span>
+      <span>Rúbrica d'Avaluació de les 3 Opcions i Veredicte Final</span>
+      <span class="solution-points">Avantatges/Inconvenients 3 opcions (1,50 pts) + Veredicte argumentat (1,00 pt)</span>
     </div>
-    <div class="step-box">
-      <strong>Pregunta 3: Per què el pic d'estiu és a les 14h-15h i el d'hivern a les 20h-21h?</strong><br>
-      • <em>Estiu:</em> Pic tèrmic diürn. La calor màxima del migdia fa coincidir la demanda industrial i d'oficines amb la màxima potència d'aire condicionat.<br>
-      • <em>Hivern:</em> Pic social i de foscor nocturna. A les 20h s'acaba la jornada escolar/laboral, les famílies arriben a casa, s'encenen llums (ja és fosc), cuines, electrodomèstics i la calefacció elèctrica.
+
+    <div class="option-card">
+      <div class="option-card-title">🏛️ Opció A: Allargar la vida de les Centrals Nuclears fins al 2045</div>
+      <div class="pros-cons-grid">
+        <div class="pros-box">
+          <strong>✅ Avantatges clau:</strong> Electricitat contínua dia i nit (base estable amb factor de capacitat &gt;90%) i 0 emissions directes de CO₂ mentre s'acaben de desenvolupar grans bateries.
+        </div>
+        <div class="cons-box">
+          <strong>⚠️ Inconvenients i limitacions:</strong> Genera residus radioactius de llarga durada, manté la dependència de l'urani importat, té un cost de manteniment elevat i pot patir restriccions si l'aigua del riu Ebre ve molt calenta.
+        </div>
+      </div>
     </div>
-    <div class="step-box">
-      <strong>Pregunta 4: Pot la solar cobrir directament el pic d'hivern de les 20:30h?</strong><br>
-      • <em>Resposta directa:</em> <strong>No de forma directa</strong>, perquè a les 20:30h d'un dia d'hivern la radiació solar a Catalunya és exactament 0 W/m² (és de nit).<br>
-      • <em>Solucions imprescindibles:</em> Emmagatzematge en embassaments hidroelèctrics reversibles (bombeig a la nit amb l'aigua pujada de dia), bateries estacionals de gran escala i flexibilitat de demanda (carregar cotxes elèctrics al migdia).
+
+    <div class="option-card">
+      <div class="option-card-title">💨 Opció B: Construir ràpidament grans parcs eòlics i solars per tot el país</div>
+      <div class="pros-cons-grid">
+        <div class="pros-box">
+          <strong>✅ Avantatges clau:</strong> Energia 100% renovable, autòctona, barata de produir i sense CO₂ ni residus nuclears; redueix la dependència exterior.
+        </div>
+        <div class="cons-box">
+          <strong>⚠️ Inconvenients i limitacions:</strong> Ocupació de sòl rural i impacte paisatgístic, forta oposició territorial i intermitència (calen bateries o bombament per cobrir les nits i dies sense vent).
+        </div>
+      </div>
+    </div>
+
+    <div class="option-card">
+      <div class="option-card-title">☀️ Opció C: Plaques a les teulades urbanes i reducció del consum</div>
+      <div class="pros-cons-grid">
+        <div class="pros-box">
+          <strong>✅ Avantatges clau:</strong> Zero ocupació de sòl agrari o natural, alt consens social, evita pèrdues de transport i estalvia diners directament a les famílies i empreses.
+        </div>
+        <div class="cons-box">
+          <strong>⚠️ Inconvenients i limitacions:</strong> Les teulades urbanes soles no tenen prou superfície per cobrir la gran demanda industrial del país i exigeixen mesures d'estalvi molt estrictes.
+        </div>
+      </div>
+    </div>
+
+    <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 4px; padding: 6px 8px; font-size: 8pt; margin-top: 4px; line-height: 1.4;">
+      <strong>🏛️ Barem de Valoració del Veredicte del Conseller/a (1,00 pt):</strong><br>
+      • <strong>0,50 pt — Coherència i Dades:</strong> Tria una opció (o combinació equilibrada) demostrant que entén la diferència entre potència (MW) i energia anual (GWh).<br>
+      • <strong>0,50 pt — Mitigació d'Inconvenients:</strong> Reconeix honestament el principal inconvenient de la seva opció i proposa com resoldre'l (ex: bateries/bombament, compensacions territorials o eficiència energètica).
     </div>
   </div>
 
@@ -596,9 +548,9 @@
   <!-- GRAELLA FINAL DE QUALIFICACIÓ                                  -->
   <!-- ══════════════════════════════════════════════════════════════ -->
   <div class="no-break" style="margin-top: 8px; border: 2px solid var(--correct); border-radius: 8px; padding: 10px 14px; background: #ffffff;">
-    <div style="font-weight: 800; font-size: 9.8pt; color: #4f46e5; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
-      <span>📊 Graella de Càlcul de la Qualificació Final (Suma directa sobre 10 punts)</span>
-      <span style="font-size: 7.8pt; color: var(--text-muted); font-weight: 600;">Bloc 3 · Centrals i Xarxa Elèctrica</span>
+    <div style="font-weight: 800; font-size: 9.8pt; color: #0284c7; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
+      <span>📊 Graella de Càlcul de la Qualificació Final (Tasques 1 a 4 sobre 10 punts)</span>
+      <span style="font-size: 7.8pt; color: var(--text-muted); font-weight: 600;">Bloc 3 · El Sistema Elèctric Català</span>
     </div>
 
     <table style="font-size: 8.2pt; margin-bottom: 6px;">
@@ -611,49 +563,40 @@
       </thead>
       <tbody>
         <tr>
-          <td><strong>A3 · Tasca 1:</strong> Taula comparativa de tecnologies de generació</td>
-          <td style="text-align: center; font-weight: 700;">2,0 pts</td>
-          <td style="text-align: center; font-weight: 700;">____ / 2,0</td>
+          <td><strong>Tasca 1:</strong> Potència (MW), Energia (GWh), Hores Equivalents i Factor de Capacitat (1a–1d)</td>
+          <td style="text-align: center; font-weight: 700;">2,5 pts</td>
+          <td style="text-align: center; font-weight: 700;">____ / 2,5</td>
         </tr>
         <tr>
-          <td><strong>A3 · Tasca 2:</strong> Rendiment, potència vs energia i substitució nuclear</td>
-          <td style="text-align: center; font-weight: 700;">1,5 pts</td>
-          <td style="text-align: center; font-weight: 700;">____ / 1,5</td>
+          <td><strong>Tasca 2:</strong> Rendiment de les Centrals (η), Calor Perduda i Refrigeració (2a–2d)</td>
+          <td style="text-align: center; font-weight: 700;">2,5 pts</td>
+          <td style="text-align: center; font-weight: 700;">____ / 2,5</td>
         </tr>
         <tr>
-          <td><strong>A3 · Tasca 3:</strong> Mix elèctric 2023, percentatge sense CO₂ i sequera</td>
-          <td style="text-align: center; font-weight: 700;">1,5 pts</td>
-          <td style="text-align: center; font-weight: 700;">____ / 1,5</td>
+          <td><strong>Tasca 3:</strong> Sequera i Emissions de CO₂ + Cercle Viciós Climàtic (3a–3b i Pensa-hi)</td>
+          <td style="text-align: center; font-weight: 700;">2,5 pts</td>
+          <td style="text-align: center; font-weight: 700;">____ / 2,5</td>
         </tr>
         <tr>
-          <td><strong>A4 · Tasca 1:</strong> Experiments guiats amb el simulador de xarxa (4 casos)</td>
-          <td style="text-align: center; font-weight: 700;">2,0 pts</td>
-          <td style="text-align: center; font-weight: 700;">____ / 2,0</td>
-        </tr>
-        <tr>
-          <td><strong>A4 · Tasca 2:</strong> Reflexió sobre la gestió i estabilitat del sistema elèctric</td>
-          <td style="text-align: center; font-weight: 700;">1,5 pts</td>
-          <td style="text-align: center; font-weight: 700;">____ / 1,5</td>
-        </tr>
-        <tr>
-          <td><strong>A4 · Tasca 3:</strong> Anàlisi de la corba de càrrega diària i desacoblament solar</td>
-          <td style="text-align: center; font-weight: 700;">1,5 pts</td>
-          <td style="text-align: center; font-weight: 700;">____ / 1,5</td>
+          <td><strong>Tasca 4:</strong> Presa de Decisions del Conseller/a i Veredicte sobre el Relleu Nuclear</td>
+          <td style="text-align: center; font-weight: 700;">2,5 pts</td>
+          <td style="text-align: center; font-weight: 700;">____ / 2,5</td>
         </tr>
         <tr style="background: var(--correct-bg); border-top: 2px solid var(--correct); font-size: 9.5pt;">
-          <td><strong>SUMA TOTAL DE LA NOTA FINAL (BLOC 3):</strong></td>
+          <td><strong>SUMA TOTAL DE LA NOTA FINAL (TASQUES 1 A 4):</strong></td>
           <td style="text-align: center; font-weight: 800; font-size: 10.5pt;">10,0 pts</td>
-          <td style="text-align: center; font-weight: 800; color: #4f46e5; font-size: 11.5pt;">____ / 10</td>
+          <td style="text-align: center; font-weight: 800; color: #0284c7; font-size: 11.5pt;">____ / 10</td>
         </tr>
       </tbody>
     </table>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; font-size: 7.8pt; color: var(--text-muted);">
-      <div><strong>Punts forts del treball:</strong> __________________________________________________</div>
-      <div><strong>Aspectes a millorar per al proper bloc:</strong> ________________________________</div>
+      <div><strong>Punts forts del meu treball en aquest bloc:</strong> ____________________________________________</div>
+      <div><strong>Aspectes que he de millorar per al Bloc 4:</strong> __________________________________________</div>
     </div>
   </div>
 
-</div><!-- /page-wrapper -->
+</div>
+
 </body>
 </html>

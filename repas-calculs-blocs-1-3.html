@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia de Repàs Resolta (Càlculs Blocs 1, 2 i 3) — Catalunya: Repte Energètic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #059669;
+      --secondary: #0284c7;
+      --rose: #e11d48;
+      --amber: #d97706;
+      --indigo: #4f46e5;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --bg: #f8fafc;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm 10mm 9mm 10mm;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      font-size: 8.6pt;
+      color: var(--text-main);
+      background: #f1f5f9;
+      line-height: 1.34;
+    }
+
+    .block-nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f172a;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-brand { font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+    .nav-tag { background: rgba(5,150,105,0.22); color: #34d399; border: 1px solid rgba(5,150,105,0.45); font-size: 10px; padding: 2px 8px; border-radius: 99px; font-weight: 700; }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      color: #cbd5e1; text-decoration: none; font-size: 11px; font-weight: 600;
+      padding: 5px 10px; border-radius: 6px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .nav-btn.active { background: #059669; color: #fff; border-color: #059669; }
+    .print-action-btn {
+      background: #0284c7; color: white; border: none; padding: 7px 14px;
+      border-radius: 6px; font-weight: 700; font-size: 11.5px; cursor: pointer;
+      font-family: inherit;
+    }
+    .print-action-btn:hover { background: #0369a1; }
+
+    .page-wrapper {
+      max-width: 210mm;
+      margin: 18px auto;
+      background: #fff;
+      padding: 11mm 13mm;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    @media print {
+      body { background: #fff !important; font-size: 8.1pt; }
+      .block-nav-bar, .no-print { display: none !important; }
+      .page-wrapper { max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+      .no-break { break-inside: avoid; page-break-inside: avoid; }
+      *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+
+    .doc-header {
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 7px 11px;
+      margin-bottom: 6px;
+      background: #fff;
+    }
+    .doc-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .doc-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #047857;
+      font-size: 7pt;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 99px;
+      margin-bottom: 2px;
+      letter-spacing: 0.3px;
+    }
+    .doc-title { font-size: 12pt; font-weight: 800; color: var(--text-main); line-height: 1.15; }
+    .doc-subtitle { font-size: 7.9pt; color: var(--text-muted); margin-top: 1px; }
+    .doc-meta { text-align: right; font-size: 7.5pt; color: var(--text-muted); white-space: nowrap; }
+
+    .part-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 3.5px 9px;
+      border-radius: 5px;
+      font-size: 8.6pt;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 6px 0 4px 0;
+      break-after: avoid;
+    }
+    .part-time {
+      background: rgba(255,255,255,0.16);
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-size: 7.4pt;
+      font-weight: 700;
+    }
+
+    .explain-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 3.5px solid var(--amber);
+      border-radius: 5px;
+      padding: 4px 8px;
+      margin-bottom: 5px;
+      font-size: 7.7pt;
+      color: #78350f;
+      break-inside: avoid;
+    }
+    .explain-box strong { color: #92400e; }
+
+    .trap-box {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-left: 3.5px solid var(--rose);
+      border-radius: 5px;
+      padding: 4px 8px;
+      margin-bottom: 5px;
+      font-size: 7.7pt;
+      color: #881337;
+      break-inside: avoid;
+    }
+
+    .context-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--secondary);
+      border-radius: 5px;
+      padding: 4.5px 8px;
+      margin-bottom: 5px;
+      font-size: 7.9pt;
+      break-inside: avoid;
+    }
+
+    table.guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 5px;
+      font-size: 7.6pt;
+    }
+    table.guide-table th {
+      background: #eef2ff;
+      color: #312e81;
+      text-align: left;
+      padding: 3.5px 6px;
+      border: 1px solid #c7d2fe;
+      font-weight: 700;
+    }
+    table.guide-table td {
+      padding: 3.5px 6px;
+      border: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 8px;
+      margin-bottom: 5px;
+      background: #fff;
+      break-inside: avoid;
+    }
+    .steps-grid .step-card { margin-bottom: 0; }
+    .step-title {
+      font-weight: 700;
+      font-size: 8.1pt;
+      color: #0f172a;
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-tag {
+      font-size: 6.9pt;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 1px 6px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .step-line {
+      margin: 2px 0;
+      font-size: 7.8pt;
+      line-height: 1.42;
+    }
+    .step-note {
+      font-size: 7.3pt;
+      color: #4338ca;
+      background: #eef2ff;
+      padding: 2.5px 6px;
+      border-radius: 4px;
+      margin-top: 3px;
+    }
+
+    .calc-sol {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 0.5px 4px;
+      border-radius: 3px;
+      font-weight: 600;
+      font-size: 7.6pt;
+    }
+    .res {
+      background: #dcfce7;
+      color: #065f46;
+      border: 1px solid #86efac;
+      padding: 0.5px 5px;
+      border-radius: 3px;
+      font-weight: 800;
+      font-size: 7.7pt;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .check-item {
+      border: 1px solid #cbd5e1;
+      border-left: 3px solid var(--primary);
+      border-radius: 5px;
+      padding: 4.5px 7px;
+      font-size: 7.6pt;
+      background: #f8fafc;
+    }
+    .check-ans {
+      margin-top: 3px;
+      padding-top: 3px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 7.5pt;
+      color: #065f46;
+    }
+  </style>
+</head>
+<body>
+
+<div class="block-nav-bar no-print">
+  <div class="nav-brand">
+    <span>⚡ Catalunya: Repte Energètic</span>
+    <span class="nav-tag">Guia de Repàs Resolta · 50 min</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-btn secondary">🏠 Portada Web</a>
+    <span class="nav-separator">|</span>
+    <a href="prova-blocs-1-3.html" class="nav-btn">📝 Prova</a>
+    <a href="repas-calculs-blocs-1-3.html" class="nav-btn active">🧮 Guia de Repàs (Càlculs)</a>
+  </div>
+  <button class="print-action-btn" onclick="window.print()">🖨️ Imprimir Guia (PDF)</button>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- PÀGINA 1: CAIXA D'EINES, AÏLLAMENT DE FÓRMULES I TRAMPES       -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="doc-header no-break">
+    <div class="doc-header-top">
+      <div>
+        <div class="doc-badge">GUIA DE REPÀS PAUTADA I RESOLTA · NOMÉS CÀLCULS · 50 MINUTS</div>
+        <div class="doc-title">Com resoldre els problemes de la Prova (Blocs 1, 2 i 3)</div>
+        <div class="doc-subtitle">Document d'estudi i explicació a classe amb els passos, les fórmules aïllades, les conversions i les solucions integrades.</div>
+      </div>
+      <div class="doc-meta">
+        Institut Escola Tramuntana<br>
+        <strong>Calculadora científica bàsica</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="part-header">
+    <span>0. Caixa d'Eines: Conversions i Aïllament de Fórmules</span>
+    <span class="part-time">~8 min</span>
+  </div>
+
+  <div class="explain-box">
+    <strong>💡 Idea clau per a la prova:</strong> A l'examen tindràs les <strong>fórmules base desordenades</strong> (no aïllades). Abans de teclejar números, fes sempre 3 passos: <strong>1)</strong> Tria la fórmula, <strong>2)</strong> Aïlla la incògnita i <strong>3)</strong> Comprova les unitats!
+  </div>
+
+  <table class="guide-table no-break">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Fórmula base (a la prova)</th>
+        <th style="width: 34%;">Com queda aïllada?</th>
+        <th style="width: 42%;">Unitats obligatòries (Compte!)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><i>P</i> = <i>V</i> &middot; <i>I</i></strong></td>
+        <td><span class="calc-sol">I = P &divide; V</span> &nbsp;(també <span class="calc-sol">V = P &divide; I</span>)</td>
+        <td><i>P</i> en <strong>Watts (W)</strong> &middot; <i>V</i> en Volts (V) &middot; <i>I</i> en Amperes (A)</td>
+      </tr>
+      <tr>
+        <td><strong><i>V</i> = <i>I</i> &middot; <i>R</i></strong> (Llei d'Ohm)</td>
+        <td><span class="calc-sol">R = V &divide; I</span> &nbsp;(també <span class="calc-sol">I = V &divide; R</span>)</td>
+        <td><i>V</i> en Volts (V) &middot; <i>I</i> en Amperes (A) &middot; <i>R</i> en Ohms (&Omega;)</td>
+      </tr>
+      <tr>
+        <td><strong><i>E</i> = <i>P</i> &middot; <i>t</i></strong> (Llar / Factura)</td>
+        <td><span class="calc-sol">E = P &middot; t</span> &nbsp;amb <span class="calc-sol">t = h/dia &middot; dies</span></td>
+        <td>Per obtenir <strong>kWh</strong>: <i>P</i> en <strong>kW</strong> i <i>t</i> en <strong>hores (h)</strong></td>
+      </tr>
+      <tr>
+        <td><strong><i>E</i> = <i>P</i> &middot; <i>t</i></strong> (Centrals)</td>
+        <td><span class="calc-sol">h_eq = E &divide; P</span></td>
+        <td>Per obtenir <strong>hores (h)</strong>: <i>E</i> en <strong>MWh</strong> i <i>P</i> en <strong>MW</strong></td>
+      </tr>
+      <tr>
+        <td><strong>&eta; (%) = (útil &divide; total) &middot; 100</strong></td>
+        <td><span class="calc-sol">E_útil = E_entrada &middot; (&eta; &divide; 100)</span></td>
+        <td>Sempre es compleix: <strong>Total = Útil + Perduda</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Factor de capacitat (%)</strong></td>
+        <td><span class="calc-sol">% ús = (h_eq &divide; 8.760) &middot; 100</span></td>
+        <td>1 any = 365 dies &middot; 24 h/dia = <strong>8.760 hores</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="explain-box">
+    <strong>🔄 Conversions ràpides que has de dominar:</strong><br>
+    &bull; <strong>1 kW = 1.000 W</strong> &rarr; De W a kW dividim per 1.000 (Ex: <span class="calc-sol">2.300 W &divide; 1.000 = 2,30 kW</span>)<br>
+    &bull; <strong>1 GWh = 1.000 MWh</strong> &rarr; De GWh a MWh multipliquem per 1.000 (Ex: <span class="calc-sol">85 GWh &middot; 1.000 = 85.000 MWh</span>)
+  </div>
+
+  <div class="trap-box">
+    <strong>⚠️ Les 3 trampes on més gent s'equivoca a la prova:</strong><br>
+    1. <strong>Barrejar W i kW:</strong> a la Llei d'Ohm i a <i>P = V &middot; I</i> hi posem <strong>W</strong>, però a la factura elèctrica (kWh) hi posem <strong>kW</strong>!<br>
+    2. <strong>Dividir GWh entre MW directament:</strong> prohibit! Primer passa els <strong>GWh a MWh</strong> (&times; 1.000) perquè es puguin simplificar amb els MW.<br>
+    3. <strong>Descompte del 65%:</strong> si et rebaixen un 65%, <em>no pagues el 65%</em>; pagues el que queda fins al 100%, és a dir, el <strong>35%</strong> (<span class="calc-sol">&times; 0,35</span>).
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- BLOC A — LLAR, OHM, RENDIMENT I FACTURA (PART 2)               -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="part-header">
+    <span>1. Exemple Guiat A: Llei d'Ohm, Rendiment Tèrmic i Factura (com Part 2)</span>
+    <span class="part-time">~15 min</span>
+  </div>
+
+  <div class="context-card">
+    <strong>Enunciat model:</strong> Una família amb ingressos de <strong>1.200 €/mes</strong> escalfa el menjador amb un radiador de <strong><i>P</i><sub>total</sub> = 2.300 W (2,30 kW)</strong> connectat a <strong><i>V</i> = 230 V</strong> durant <strong>4 hores al dia</strong> al llarg de <strong>30 dies</strong>. Per les escletxes de les finestres s'escapa una potència de calor de <strong><i>P</i><sub>pèrdua</sub> = 460 W</strong>. Preu de la llum: <strong>0,15 €/kWh</strong>.
+  </div>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-title">
+        <span>Pas 1.1 · Intensitat (<i>I</i>) i Resistència (<i>R</i>)</span>
+        <span class="step-tag">P = V &middot; I | V = I &middot; R</span>
+      </div>
+      <div class="step-line">
+        <strong>1)</strong> Unitats base: <i>P</i> = <strong>2.300 W</strong> &middot; <i>V</i> = <strong>230 V</strong><br>
+        <strong>2)</strong> <span class="calc-sol">I = P &divide; V = 2.300 &divide; 230 =</span> <span class="res">10 A</span><br>
+        <strong>3)</strong> <span class="calc-sol">R = V &divide; I = 230 &divide; 10 =</span> <span class="res">23 &Omega;</span>
+      </div>
+      <div class="step-note">💡 Posem 2.300 W (no kW) perquè al SI la potència va en <strong>Watts</strong>.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-title">
+        <span>Pas 1.2 · Potència útil i Rendiment (&eta;)</span>
+        <span class="step-tag">&eta; = (útil &divide; total) &middot; 100</span>
+      </div>
+      <div class="step-line">
+        <strong>1)</strong> Calor que es queda a dins:<br>
+        <span class="calc-sol">P_útil = 2.300 &minus; 460 =</span> <span class="res">1.840 W</span> (1,84 kW)<br>
+        <strong>2)</strong> Rendiment tèrmic:<br>
+        <span class="calc-sol">&eta; = (1.840 &divide; 2.300) &middot; 100 =</span> <span class="res">80%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-title">
+        <span>Pas 1.3 · Energia (kWh), Cost (€) i % ingressos</span>
+        <span class="step-tag">E = P &middot; t | Cost = E &middot; preu</span>
+      </div>
+      <div class="step-line">
+        <strong>1)</strong> Hores al mes: <span class="calc-sol">t = 4 &middot; 30 = 120 h</span><br>
+        <strong>2)</strong> Energia (en kW!): <span class="calc-sol">E = 2,30 &middot; 120 =</span> <span class="res">276 kWh</span><br>
+        <strong>3)</strong> Factura: <span class="calc-sol">276 &middot; 0,15 =</span> <span class="res">41,40 €</span><br>
+        <strong>4)</strong> % ingressos: <span class="calc-sol">(41,40 &divide; 1.200) &middot; 100 =</span> <span class="res">3,45%</span>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-title">
+        <span>Pas 1.4 · Bo Social (65% de descompte)</span>
+        <span class="step-tag">Pagues el 35% restant</span>
+      </div>
+      <div class="step-line">
+        <strong>1)</strong> Amb un <strong>65% de descompte</strong>, pagues:<br>
+        <span class="calc-sol">100% &minus; 65% = 35%</span> (<span class="calc-sol">&times; 0,35</span>)<br>
+        <strong>2)</strong> Import final: <span class="calc-sol">41,40 &middot; 0,35 =</span> <span class="res">14,49 €</span><br>
+        <span style="color: var(--text-muted); font-size: 7.4pt;">(Estalvi de 26,91 € sobre la factura original)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- BLOC B — CENTRALS: HORES EQUIVALENTS I SUBSTITUCIÓ             -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="part-header">
+    <span>2. Exemple Guiat B: Hores Equivalents, Factor de Capacitat i Substitució (com Part 3a i 3b)</span>
+    <span class="part-time">~15 min</span>
+  </div>
+
+  <div class="context-card">
+    <strong>Dades reals per comparar:</strong> <strong>Nuclear Ascó I:</strong> <i>P</i> = <strong>1.030 MW</strong>, <i>E</i> = <strong>8.240 GWh/any</strong> &nbsp;|&nbsp; <strong>Parc Solar tipus:</strong> <i>P</i> = <strong>50 MW</strong>, <i>E</i> = <strong>85 GWh/any</strong>.<br>
+    <em>Idea clau:</em> Les <strong>hores equivalents (<i>h</i><sub>eq</sub>)</strong> indiquen quantes hores hauria de treballar al 100% per produir tota l'energia anual (1 any = <strong>8.760 h</strong>).
+  </div>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-title">
+        <span>Pas 2.1 · Hores eq. i Capacitat — Ascó I</span>
+        <span class="step-tag">GWh &rarr; MWh (&times; 1.000)</span>
+      </div>
+      <div class="step-line">
+        <strong>1)</strong> <span class="calc-sol">E = 8.240 &middot; 1.000 = 8.240.000 MWh</span><br>
+        <strong>2)</strong> <span class="calc-sol">h_eq = 8.240.000 &divide; 1.030 =</span> <span class="res">8.000 h</span><br>
+        <strong>3)</strong> <span class="calc-sol">% ús = (8.000 &divide; 8.760) &middot; 100 =</span> <span class="res">91,32%</span>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-title">
+        <span>Pas 2.2 · Hores eq. i Capacitat — Parc Solar</span>
+        <span class="step-tag">Mateix procediment!</span>
+      </div>
+      <div class="step-line">
+        <strong>1)</strong> <span class="calc-sol">E = 85 &middot; 1.000 = 85.000 MWh</span><br>
+        <strong>2)</strong> <span class="calc-sol">h_eq = 85.000 &divide; 50 =</span> <span class="res">1.700 h</span><br>
+        <strong>3)</strong> <span class="calc-sol">% ús = (1.700 &divide; 8.760) &middot; 100 =</span> <span class="res">19,41%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-title">
+      <span>Pas 2.3 · Quants parcs solars de 50 MW calen per substituir Ascó I?</span>
+      <span class="step-tag">Compara energies (GWh), NO potències!</span>
+    </div>
+    <div class="step-line">
+      <strong>1)</strong> <span class="calc-sol">Nº parcs = 8.240 GWh &divide; 85 GWh = 96,94 &rarr;</span> <span class="res">97 parcs</span> &nbsp;&middot;&nbsp;
+      <strong>2)</strong> <span class="calc-sol">P_total = 97 &middot; 50 MW =</span> <span class="res">4.850 MW</span> (exacte: 4.847 MW)
+    </div>
+    <div class="step-note">💡 <strong>El parany MW vs GWh:</strong> Calen ~4,7× més MW solars (4.850 MW) que nuclears (1.030 MW) perquè cada MW solar treballa moltes menys hores/any.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- BLOC C — RENDIMENT CENTRALS, CO₂ SEQUERA I CHECKLIST           -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="part-header">
+    <span>3. Exemple Guiat C: Rendiment de Centrals i CO₂ per Sequera (com Part 3c i 4a)</span>
+    <span class="part-time">~10 min</span>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-title">
+        <span>Pas 3.1 · Energia útil i calor perduda (Part 3c)</span>
+        <span class="step-tag">&eta; = 40% &middot; 6.000 MWh</span>
+      </div>
+      <div class="step-line">
+        <strong>1)</strong> <span class="calc-sol">E_útil = 6.000 &middot; (40 &divide; 100) =</span> <span class="res">2.400 MWh</span><br>
+        <strong>2)</strong> <span class="calc-sol">E_perduda = 6.000 &minus; 2.400 =</span> <span class="res">3.600 MWh</span>
+      </div>
+      <div class="step-note">💡 El 60% restant (3.600 MWh) es perd en calor.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-title">
+        <span>Pas 3.2 · Sequera i emissions CO₂ (Part 4a)</span>
+        <span class="step-tag">1.200 GWh &middot; 450 t/GWh</span>
+      </div>
+      <div class="step-line">
+        Dèficit hidroelèctric cobert amb gas natural:<br>
+        <span class="calc-sol">Emissions = 1.200 GWh &middot; 450 t/GWh =</span> <span class="res">540.000 t CO₂</span>
+      </div>
+      <div class="step-note">💡 GWh a dalt i GWh a baix s'anul·len &rarr; queda en tones.</div>
+    </div>
+  </div>
+
+  <div class="part-header">
+    <span>4. Mini-Repte Exprés (Comprova les 3 trampes clàssiques tapant la solució!)</span>
+    <span class="part-time">~2 min</span>
+  </div>
+
+  <div class="check-grid no-break">
+    <div class="check-item">
+      <strong>1 (W &rarr; kW):</strong> Forn de <strong>1.500 W</strong>, <strong>2 h/dia</strong> &times; <strong>10 dies</strong>. Quants <strong>kWh</strong>?
+      <div class="check-ans">
+        <span class="calc-sol">1,5 kW &middot; 20 h =</span> <span class="res">30 kWh</span>
+      </div>
+    </div>
+    <div class="check-item">
+      <strong>2 (Hores eq.):</strong> Parc de <strong>20 MW</strong> fa <strong>44 GWh/any</strong>. Quines <strong><i>h</i><sub>eq</sub></strong> té?
+      <div class="check-ans">
+        <span class="calc-sol">44.000 &divide; 20 =</span> <span class="res">2.200 h</span>
+      </div>
+    </div>
+    <div class="check-item">
+      <strong>3 (Descompte 65%):</strong> Factura de <strong>50 €</strong> amb <strong>65% dte</strong>. Quant paga?
+      <div class="check-ans">
+        <span class="calc-sol">50 &middot; 0,35 =</span> <span class="res">17,50 €</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

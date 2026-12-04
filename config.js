@@ -13,10 +13,8 @@ window.APP_CONFIG = {
     repte: true,        // 'El Repte de Govern' (Portada / Introducció)
     fonts: true,        // 'Fonts d'Energia'
     centrals: true,     // 'Catàleg de Centrals'
-    xarxa: true,        // 'Distribució i Xarxa Elèctrica' (Smart Grid & Supply)
-    balanca: false,     // 'Demanda i consum d'energia' (antiga pestanya de balanç)
-    actors: false,      // 'Guia d'Actors Socials'
-    politiques: false   // 'Polítiques Públiques'
+    xarxa: true,        // 'Distribució, Xarxa i Demanda' (Smart Grid i Balanç)
+    actors: true        // 'Actors Socials i Polítiques Públiques'
   },
 
   // ACCÉS AL SIMULADOR DE GOVERN

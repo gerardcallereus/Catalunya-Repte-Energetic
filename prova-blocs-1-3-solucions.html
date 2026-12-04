@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solucionari Prova Avaluativa (Blocs 1, 2 i 3) — Catalunya: Repte Energètic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #059669; --secondary: #0284c7; --rose: #e11d48; --amber: #d97706;
+      --text-main: #1e293b; --text-muted: #64748b; --border: #cbd5e1;
+    }
+    @page { size: A4 portrait; margin: 12mm 14mm 14mm 14mm; }
+    body { font-family: 'Outfit', sans-serif; font-size: 9.4pt; color: var(--text-main); background: #f1f5f9; line-height: 1.45; }
+    .block-nav-bar {
+      position: sticky; top: 0; z-index: 1000; background: #0f172a; color: white;
+      padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .nav-brand { font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+    .nav-tag { background: rgba(5,150,105,0.2); color: #34d399; border: 1px solid rgba(5,150,105,0.4); font-size: 10px; padding: 2px 8px; border-radius: 99px; font-weight: 700; }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { color: #cbd5e1; text-decoration: none; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+    .nav-btn.active { background: #059669; color: #fff; border-color: #059669; }
+    .print-action-btn { background: #0284c7; color: white; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 700; font-size: 11.5px; cursor: pointer; font-family: inherit; }
+    .page-wrapper { max-width: 210mm; margin: 18px auto; background: #fff; padding: 12mm 14mm; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    @media print {
+      body { background: #fff !important; }
+      .block-nav-bar, .no-print { display: none !important; }
+      .page-wrapper { max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
+      .no-break { break-inside: avoid; page-break-inside: avoid; }
+      *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+    .header-card { border: 2px solid var(--border); border-top: 5px solid var(--primary); border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; }
+    .badge { display: inline-block; background: #ecfdf5; color: var(--primary); font-size: 7.8pt; font-weight: 800; padding: 2px 8px; border-radius: 99px; margin-bottom: 4px; }
+    .title { font-size: 14pt; font-weight: 800; }
+    .task-header { background: #0f172a; color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 9.8pt; font-weight: 700; display: flex; justify-content: space-between; margin: 10px 0 8px 0; }
+    .pts { background: rgba(16,185,129,0.25); color: #a7f3d0; padding: 1px 8px; border-radius: 99px; font-size: 8pt; }
+    .sol-box { border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 6px; padding: 8px 12px; margin-bottom: 8px; background: #f8fafc; font-size: 8.8pt; }
+    .formula { font-family: monospace; background: #e2e8f0; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-bottom: 8px; }
+    th, td { border: 1px solid var(--border); padding: 5px 8px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<div class="block-nav-bar no-print">
+  <div class="nav-brand">
+    <span>⚡ Catalunya: Repte Energètic</span>
+    <span class="nav-tag">Solucionari Prova · 50 min</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-btn secondary">🏠 Portada Web</a>
+    <span class="nav-separator">|</span>
+    <span style="font-size: 10px; color: #94a3b8; font-weight: 700; text-transform: uppercase;">Dossiers:</span>
+    <a href="dossier-bloc-1.html" class="nav-btn">Bloc 1</a>
+    <a href="dossier-bloc-2.html" class="nav-btn">Bloc 2</a>
+    <a href="dossier-bloc-3.html" class="nav-btn">Bloc 3</a>
+    <a href="dossier-bloc-4.html" class="nav-btn">Bloc 4</a>
+    <a href="dossier-bloc-5.html" class="nav-btn">Bloc 5</a>
+    <a href="dossier-bloc-6.html" class="nav-btn">Bloc 6</a>
+    <a href="prova-blocs-1-3.html" class="nav-btn">📝 Prova</a>
+    <span class="nav-separator">|</span>
+    <span style="font-size: 10px; color: #34d399; font-weight: 700; text-transform: uppercase;">Autocorrecció:</span>
+    <a href="autocorreccio-bloc-1.html" class="nav-btn">✅ Bloc 1</a>
+    <a href="autocorreccio-bloc-2.html" class="nav-btn">✅ Bloc 2</a>
+    <a href="autocorreccio-bloc-3.html" class="nav-btn">✅ Bloc 3</a>
+    <a href="autocorreccio-bloc-4.html" class="nav-btn">✅ Bloc 4</a>
+    <a href="autocorreccio-bloc-5.html" class="nav-btn">✅ Bloc 5</a>
+    <a href="autocorreccio-bloc-6.html" class="nav-btn">✅ Bloc 6</a>
+    <a href="prova-blocs-1-3-solucions.html" class="nav-btn active">✅ Prova</a>
+  </div>
+  <button class="print-action-btn" onclick="window.print()">🖨️ Imprimir Solucionari (PDF)</button>
+</div>
+
+<div class="page-wrapper">
+  <div class="header-card no-break">
+    <div class="badge">PAUTA DE CORRECCIÓ I SOLUCIONARI · PROVA BLOCS 1, 2 i 3</div>
+    <div class="title">Solucionari: Energia, Pobresa Energètica, Fonts i Centrals Elèctriques</div>
+    <div style="font-size: 8.6pt; color: var(--text-muted); margin-top: 2px;">Prova dissenyada per a 50 minuts (10,0 punts totals).</div>
+  </div>
+
+  <div class="task-header"><span>Part 1: Qüestionari Tipus Test (Pobresa, Extractivisme, Fonts i Centrals)</span><span class="pts">2,0 punts (8 &times; 0,25 pt)</span></div>
+  <div class="sol-box no-break">
+    <strong>1. A</strong> (Centrals gestionables) &nbsp;|&nbsp;
+    <strong>2. B</strong> (Dependència exterior 84,2%) &nbsp;|&nbsp;
+    <strong>3. C</strong> (Solar fotovoltaica: sense turbina ni alternador) &nbsp;|&nbsp;
+    <strong>4. B</strong> (Baixos ingressos, preus alts i mal aïllament)<br>
+    <strong>5. C</strong> (Inducció electromagnètica de Faraday) &nbsp;|&nbsp;
+    <strong>6. A</strong> (Extractivisme petroli/gas/urani: impactes, conflictes i esgotament) &nbsp;|&nbsp;
+    <strong>7. C</strong> (Principi de Precaució Llei 24/2015) &nbsp;|&nbsp;
+    <strong>8. B</strong> (Nuclear: 0 CO₂ + residus + base vs Gas: CO₂ + resposta ràpida)
+  </div>
+
+  <div class="task-header"><span>Part 2: Pobresa Energètica, Consum Elèctric i Llei d'Ohm</span><span class="pts">2,5 punts</span></div>
+  <div class="sol-box no-break">
+    <strong>a) (0,60 pt)</strong> <span class="formula">I = P / V = 1.150 W / 230 V = 5 A</span> (0,30 pt) &nbsp;&middot;&nbsp; <span class="formula">R = V / I = 230 V / 5 A = 46 &Omega;</span> (0,30 pt)<br>
+    <strong>b) (0,60 pt)</strong> <span class="formula">P_útil = 1.150 - 345 = 805 W (0,805 kW)</span> (0,30 pt) &nbsp;&middot;&nbsp; <span class="formula">&eta; = (805 / 1.150) &middot; 100 = 70%</span> (0,30 pt)<br>
+    <strong>c) (0,70 pt)</strong> Temps: <span class="formula">6 h/dia &middot; 30 dies = 180 h</span>. Energia: <span class="formula">E = 1,15 kW &middot; 180 h = 207 kWh</span> (0,25 pt). Cost: <span class="formula">207 &middot; 0,18 = 37,26 €</span> (0,25 pt). Pes: <span class="formula">(37,26 / 900) &middot; 100 = 4,14%</span> (0,20 pt).<br>
+    <strong>d) (0,60 pt)</strong> Amb Bo Social 60% dte (paga 40%): <span class="formula">37,26 &middot; 0,40 = 14,90 €</span> (estalvia 22,36 €) (0,30 pt). <em>Aïllament tèrmic:</em> evita que la calor s'escapi per finestres i parets, reduint les hores d'ús i els kWh necessaris per sempre (l'energia més barata i neta és la que no es perd) (0,30 pt).
+  </div>
+
+  <div class="task-header"><span>Part 3: Potència (MW), Energia (GWh), Hores Equivalents i Rendiment</span><span class="pts">2,5 punts</span></div>
+  <div class="sol-box no-break">
+    <strong>a) (0,85 pt)</strong><br>
+    • <strong>Ascó I:</strong> <span class="formula">h_eq = 8.034.000 / 1.030 = 7.800 h</span> (0,20 pt) &nbsp;&middot;&nbsp; <span class="formula">% = (7.800 / 8.760) &middot; 100 = 89,0%</span> (0,25 pt)<br>
+    • <strong>Parc Solar:</strong> <span class="formula">h_eq = 90.000 / 50 = 1.800 h</span> (0,20 pt) &nbsp;&middot;&nbsp; <span class="formula">% = (1.800 / 8.760) &middot; 100 = 20,5%</span> (0,20 pt)<br>
+    <strong>b) (0,85 pt)</strong> <span class="formula">8.034 GWh / 90 GWh = 89,27 &rarr; 90 parcs solars</span> (0,45 pt). Potència total: <span class="formula">90 &middot; 50 MW = 4.500 MW</span> (o 4.463 MW sense arrodonir parcs) (0,40 pt).<br>
+    <strong>c) (0,80 pt)</strong> <span class="formula">E_útil = 8.000 &middot; 0,55 = 4.400 MWh</span> (0,30 pt) &nbsp;&middot;&nbsp; <span class="formula">E_perduda = 8.000 - 4.400 = 3.600 MWh</span> (0,25 pt). El cicle combinat aprofita la calor dels gasos d'escapament en una segona turbina de vapor, mentre que la nuclear només fa un cicle de vapor (0,25 pt).
+  </div>
+
+  <div class="task-header"><span>Part 4: Anàlisi Crítica, Sequera i Decisió de Govern</span><span class="pts">2,0 punts</span></div>
+  <div class="sol-box no-break">
+    <strong>a) (1,00 pt)</strong><br>
+    • Càlcul: <span class="formula">2.200 GWh &middot; 450 t CO₂/GWh = 990.000 tones de CO₂</span> (0,35 pt).<br>
+    • Cercle viciós: menys pluja &rarr; menys hidroelèctrica neta &rarr; més crema de gas fòssil &rarr; més CO₂ &rarr; més escalfament global i sequeres (0,35 pt).<br>
+    • Nuclears i rius: necessiten aigua fluvial per refredar-se; si el cabal és baix i l'aigua ve calenta, han de reduir potència o aturar-se per no superar el límit tèrmic (~30 °C) i protegir la fauna del riu (0,30 pt).<br>
+    <strong>b) (1,00 pt)</strong><br>
+    • Refutació (0,60 pt): confon <strong>potència (MW)</strong> amb <strong>energia (GWh)</strong>; el factor de capacitat solar (~20,5%, 1.800 h) és molt inferior al nuclear (~89%, 7.800 h), per tant 1.030 MW solars produeixen unes 4-5 vegades menys electricitat anual i a la nit o en dies ennuvolats baixen a 0 MW.<br>
+    • Dues solucions complementàries (0,40 pt): instal·lar força més potència renovable combinant solar i eòlica + desplegar <strong>emmagatzematge</strong> (centrals hidroelèctriques de bombament i grans bateries) i millorar l'eficiència/estalvi de demanda.
+  </div>
+
+  <div class="task-header"><span>Part 5: Reflexió Personal sobre el Trimestre</span><span class="pts">1,0 punt</span></div>
+  <div class="sol-box no-break">
+    <strong>Criteri de valoració:</strong> Resposta personal argumentada i coherent. <strong>a) 0,35 pt</strong> pel que ha estat més significatiu i per què; <strong>b) 0,30 pt</strong> pel que ha après a fer o entendre; <strong>c) 0,35 pt</strong> per connectar-ho amb dues aplicacions reals al dia a dia o a la vida adulta.
+  </div>
+</div>
+
+</body>
+</html>

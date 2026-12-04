@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prova Avaluativa (Blocs 1, 2 i 3) — Catalunya: Repte Energètic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #059669;
+      --secondary: #0284c7;
+      --rose: #e11d48;
+      --amber: #d97706;
+      --indigo: #4f46e5;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --bg: #f8fafc;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm 14mm 14mm 14mm;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      font-size: 9.8pt;
+      color: var(--text-main);
+      background: #f1f5f9;
+      line-height: 1.48;
+    }
+
+    .block-nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f172a;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-brand { font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+    .nav-tag { background: rgba(5,150,105,0.2); color: #34d399; border: 1px solid rgba(5,150,105,0.4); font-size: 10px; padding: 2px 8px; border-radius: 99px; font-weight: 700; }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      color: #cbd5e1; text-decoration: none; font-size: 11px; font-weight: 600;
+      padding: 5px 10px; border-radius: 6px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .nav-btn.active { background: #059669; color: #fff; border-color: #059669; }
+    .print-action-btn {
+      background: #0284c7; color: white; border: none; padding: 7px 14px;
+      border-radius: 6px; font-weight: 700; font-size: 11.5px; cursor: pointer;
+      font-family: inherit;
+    }
+    .print-action-btn:hover { background: #0369a1; }
+
+    .page-wrapper {
+      max-width: 210mm;
+      margin: 18px auto;
+      background: #fff;
+      padding: 12mm 14mm;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    @media print {
+      body { background: #fff !important; font-size: 9.5pt; }
+      .block-nav-bar, .no-print { display: none !important; }
+      .page-wrapper { max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+      .no-break { break-inside: avoid; page-break-inside: avoid; }
+      .page-break { break-before: page; page-break-before: always; }
+      *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+
+    .exam-header {
+      border: 2px solid var(--border);
+      border-top: 5px solid var(--secondary);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .exam-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .exam-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--secondary);
+      font-size: 7.8pt;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+    }
+    .exam-title { font-size: 14.5pt; font-weight: 800; color: var(--text-main); line-height: 1.2; }
+    .exam-subtitle { font-size: 9pt; color: var(--text-muted); margin-top: 2px; }
+    .exam-meta { text-align: right; font-size: 8.2pt; color: var(--text-muted); white-space: nowrap; }
+    .student-fields {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr 1fr 0.9fr;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 8.8pt;
+    }
+    .student-field { display: flex; align-items: flex-end; gap: 6px; }
+    .student-field .line { flex: 1; border-bottom: 1.2px solid #94a3b8; height: 14px; }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-left: 4px solid var(--indigo);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 8.3pt;
+      color: var(--text-main);
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px 12px;
+      margin-top: 4px;
+    }
+
+    .part-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 10pt;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0 8px 0;
+      page-break-after: avoid;
+    }
+    .part-pts {
+      background: rgba(255,255,255,0.16);
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 8.2pt;
+      font-weight: 700;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .test-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      background: #fff;
+      font-size: 8.2pt;
+      line-height: 1.35;
+      break-inside: avoid;
+    }
+    .test-q { font-weight: 700; margin-bottom: 4px; color: var(--text-main); }
+    .test-opts { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+    .test-opt { display: flex; align-items: flex-start; gap: 5px; color: #334155; }
+    .cb {
+      display: inline-block; width: 10px; height: 10px; min-width: 10px;
+      border: 1.3px solid #64748b; border-radius: 2px; margin-top: 2px;
+    }
+
+    .context-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--secondary);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin-bottom: 8px;
+      font-size: 8.8pt;
+    }
+
+    .q-item { margin-bottom: 5px; font-size: 9pt; break-after: avoid; }
+    .formulary-box {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-left: 4px solid #4338ca;
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      font-size: 8.1pt;
+      line-height: 1.4;
+      color: #1e1b4b;
+    }
+    .formulary-box .f-row {
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      font-weight: 700;
+      color: #312e81;
+    }
+    .formulary-box .f-hints {
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed #a5b4fc;
+      font-size: 7.8pt;
+      color: #3730a3;
+    }
+    .calc-box {
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      min-height: 92px;
+      padding: 6px 10px;
+      margin: 4px 0 8px 0;
+      background: #fcfcfd;
+      font-size: 8.5pt;
+      break-inside: avoid;
+    }
+    .calc-box.tall { min-height: 120px; }
+
+    .answer-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px 8px 10px;
+      margin: 4px 0 10px 0;
+      background: #fff;
+      break-inside: avoid;
+    }
+    .answer-line {
+      border-bottom: 1px dotted #94a3b8;
+      height: 21px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="block-nav-bar no-print">
+  <div class="nav-brand">
+    <span>⚡ Catalunya: Repte Energètic</span>
+    <span class="nav-tag">Prova Avaluativa · 50 min</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-btn secondary">🏠 Portada Web</a>
+    <span class="nav-separator">|</span>
+    <span style="font-size: 10px; color: #94a3b8; font-weight: 700; text-transform: uppercase;">Dossiers:</span>
+    <a href="dossier-bloc-1.html" class="nav-btn">Bloc 1</a>
+    <a href="dossier-bloc-2.html" class="nav-btn">Bloc 2</a>
+    <a href="dossier-bloc-3.html" class="nav-btn">Bloc 3</a>
+    <a href="dossier-bloc-4.html" class="nav-btn">Bloc 4</a>
+    <a href="dossier-bloc-5.html" class="nav-btn">Bloc 5</a>
+    <a href="dossier-bloc-6.html" class="nav-btn">Bloc 6</a>
+    <a href="prova-blocs-1-3.html" class="nav-btn active">📝 Prova</a>
+    <a href="prova-blocs-1-3-adaptada.html" class="nav-btn">🧩 Prova Pautada</a>
+    <span class="nav-separator">|</span>
+    <span style="font-size: 10px; color: #34d399; font-weight: 700; text-transform: uppercase;">Autocorrecció:</span>
+    <a href="autocorreccio-bloc-1.html" class="nav-btn">✅ Bloc 1</a>
+    <a href="autocorreccio-bloc-2.html" class="nav-btn">✅ Bloc 2</a>
+    <a href="autocorreccio-bloc-3.html" class="nav-btn">✅ Bloc 3</a>
+    <a href="autocorreccio-bloc-4.html" class="nav-btn">✅ Bloc 4</a>
+    <a href="autocorreccio-bloc-5.html" class="nav-btn">✅ Bloc 5</a>
+    <a href="autocorreccio-bloc-6.html" class="nav-btn">✅ Bloc 6</a>
+    <a href="prova-blocs-1-3-solucions.html" class="nav-btn">✅ Prova</a>
+  </div>
+  <button class="print-action-btn" onclick="window.print()">🖨️ Imprimir Prova (PDF)</button>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- CAPÇALERA -->
+  <div class="exam-header no-break">
+    <div class="exam-header-top">
+      <div>
+        <div class="exam-badge">PROVA AVALUATIVA · BLOCS 1, 2 i 3 · DURADA: 50 MINUTS</div>
+        <div class="exam-title">Energia, Pobresa Energètica, Fonts i Centrals Elèctriques</div>
+        <div class="exam-subtitle">Tecnologia · Avaluació individual (es permet calculadora científica bàsica; no es permet mòbil).</div>
+      </div>
+      <div class="exam-meta">
+        Institut Escola Tramuntana<br>
+        <strong>Puntuació màxima: 10 punts</strong>
+      </div>
+    </div>
+    <div class="student-fields">
+      <div class="student-field"><strong>Nom i cognoms:</strong><div class="line"></div></div>
+      <div class="student-field"><strong>Grup:</strong><div class="line"></div></div>
+      <div class="student-field"><strong>Data:</strong><div class="line"></div></div>
+      <div class="student-field"><strong>Nota:</strong><div class="line"></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- PART 1: TIPUS TEST (POBRESA, EXTRACTIVISME, FONTS I CENTRALS)  -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="part-header">
+    <span>Part 1: Qüestionari Tipus Test — Pobresa Energètica, Fonts, Extractivisme i Centrals</span>
+    <span class=\"part-pts\">~10 min</span>
+  </div>
+  <p style="font-size: 8.5pt; color: var(--text-muted); margin-bottom: 6px;">Marca amb una <strong>X</strong> l'única resposta correcta en cada pregunta (les respostes errònies no resten):</p>
+
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-q">1. Quines centrals del Catàleg són <em>gestionables</em> (regulen la potència quan convé a la xarxa)?</div>
+      <ul class="test-opts">
+        <li class="test-opt"><span class="cb"></span><span><strong>A)</strong> Hidroelèctrica de presa, cicle combinat de gas, biomassa i nuclear.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>B)</strong> Solar fotovoltaica i eòlica terrestre, perquè el sol i el vent es poden encendre a voluntat.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>C)</strong> Només les plaques solars de teulada i l'eòlica marina.</span></li>
+      </ul>
+    </div>
+
+    <div class="test-card">
+      <div class="test-q">2. Per què la dependència energètica de Catalunya (84,2%) suposa un risc geopolític?</div>
+      <ul class="test-opts">
+        <li class="test-opt"><span class="cb"></span><span><strong>A)</strong> Perquè Catalunya exporta el 84,2% de l'energia solar que produeix.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>B)</strong> Perquè gairebé tot el petroli, gas natural i urani s'ha d'importar i queda exposat a crisis i preus externs.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>C)</strong> Perquè les centrals hidroelèctriques funcionen amb petroli importat.</span></li>
+      </ul>
+    </div>
+
+    <div class="test-card">
+      <div class="test-q">3. Quina tecnologia genera electricitat directament sense fer girar cap turbina ni alternador?</div>
+      <ul class="test-opts">
+        <li class="test-opt"><span class="cb"></span><span><strong>A)</strong> La central nuclear i la tèrmica de cicle combinat de gas.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>B)</strong> La central hidroelèctrica de presa i la central de biomassa.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>C)</strong> La solar fotovoltaica, que converteix la llum solar directament en corrent elèctric en cèl·lules de silici.</span></li>
+      </ul>
+    </div>
+
+    <div class="test-card">
+      <div class="test-q">4. Quines són les tres causes estructurals que provoquen la pobresa energètica?</div>
+      <ul class="test-opts">
+        <li class="test-opt"><span class="cb"></span><span><strong>A)</strong> Tenir massa plaques solars a la teulada i fer servir bombetes LED.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>B)</strong> Baixos ingressos familiars, preus alts de l'energia i mal aïllament tèrmic dels habitatges.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>C)</strong> Únicament les onades de fred extrem als Pirineus durant el mes de gener.</span></li>
+      </ul>
+    </div>
+
+    <div class="test-card">
+      <div class="test-q">5. Quin principi físic descobert per Michael Faraday (1831) permet generar electricitat a l'alternador?</div>
+      <ul class="test-opts">
+        <li class="test-opt"><span class="cb"></span><span><strong>A)</strong> La Llei d'Ohm: augmentar la resistència crea energia elèctrica del no-res.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>B)</strong> L'efecte Joule: refredar un cable produeix energia nuclear.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>C)</strong> La inducció electromagnètica: un camp magnètic en moviment dins d'una bobina genera corrent elèctric.</span></li>
+      </ul>
+    </div>
+
+    <div class="test-card">
+      <div class="test-q">6. Quin problema genera la indústria extractiva del petroli, el gas natural i l'urani?</div>
+      <ul class="test-opts">
+        <li class="test-opt"><span class="cb"></span><span><strong>A)</strong> Provoca greus impactes ambientals (vessaments, contaminació d'aigües i sòls) i conflictes als països d'origen, a més d'esgotar reserves finites.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>B)</strong> S'extreuen íntegrament de mines i pous situats dins del territori català.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>C)</strong> Es regeneren sols cada any i no produeixen cap mena de residu ni contaminació.</span></li>
+      </ul>
+    </div>
+
+    <div class="test-card">
+      <div class="test-q">7. Què garanteix el "Principi de Precaució" de la Llei 24/2015 impulsada per l'APE?</div>
+      <ul class="test-opts">
+        <li class="test-opt"><span class="cb"></span><span><strong>A)</strong> Que tothom tingui calefacció gratuïta tot l'any sense límit de consum.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>B)</strong> Obliga les famílies a canviar de companyia elèctrica cada sis mesos.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>C)</strong> Prohibeix tallar llum, aigua o gas sense informe de Serveis Socials; si la llar és vulnerable, no es pot tallar.</span></li>
+      </ul>
+    </div>
+
+    <div class="test-card">
+      <div class="test-q">8. Quina diferència ambiental i operativa hi ha entre una central nuclear i una de gas (cicle combinat)?</div>
+      <ul class="test-opts">
+        <li class="test-opt"><span class="cb"></span><span><strong>A)</strong> La nuclear emet molt més CO₂ que la de gas i s'encén i s'apaga en pocs minuts.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>B)</strong> La nuclear no emet CO₂ però genera residus radioactius i és de base contínua; la de gas emet CO₂ però respon molt ràpid.</span></li>
+        <li class="test-opt"><span class="cb"></span><span><strong>C)</strong> Cap de les dues no necessita refrigeració ni utilitza turbines per generar electricitat.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- PART 2: POBRESA ENERGÈTICA, CONSUM I LLEI D'OHM (BLOC 1)       -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="page-break"></div>
+
+  <div class="part-header">
+    <span>Part 2: Pobresa Energètica, Consum Elèctric i Llei d'Ohm</span>
+    <span class=\"part-pts\">~12 min</span>
+  </div>
+
+  <div class="formulary-box no-break">
+    <strong>📐 Formulari (fórmules base desordenades) i pistes conceptuals · Part 2:</strong>
+    <div class="f-row">
+      <span><i>E</i> = <i>P</i> &middot; <i>t</i></span>
+      <span>|</span>
+      <span><i>V</i> = <i>I</i> &middot; <i>R</i></span>
+      <span>|</span>
+      <span>&eta; (%) = (útil &divide; total) &middot; 100</span>
+      <span>|</span>
+      <span><i>P</i> = <i>V</i> &middot; <i>I</i></span>
+      <span>|</span>
+      <span>Cost = <i>E</i> (kWh) &middot; preu</span>
+    </div>
+    <div class="f-hints">
+      <strong>Pistes:</strong>
+      &bull; <em>Unitats:</em> treballa en kW i hores totals per obtenir kWh.
+      &bull; <em>Rendiment i pèrdues:</em> la potència total es reparteix entre la part útil i la que es perd.
+      &bull; <em>Descomptes:</em> un descompte del 60% significa que només pagues el percentatge restant.
+    </div>
+  </div>
+
+  <div class="context-card no-break">
+    <strong>Situació problema:</strong> Una família amb uns ingressos mensuals de <strong>900 €</strong> viu en un pis antic sense bon aïllament tèrmic. Per escalfar l'habitació a l'hivern fa servir un <strong>radiador d'oli elèctric</strong> de potència <strong><i>P</i><sub>total</sub> = 1.150 W (1,15 kW)</strong> connectat a la xarxa de <strong><i>V</i> = 230 V</strong> durant <strong>6 hores al dia</strong> al llarg d'un mes de <strong>30 dies</strong>. Per culpa de les escletxes a les finestres, es perd cap a l'exterior una potència de calor de <strong><i>P</i><sub>pèrdua</sub> = 345 W</strong>. El preu de l'electricitat és de <strong>0,18 €/kWh</strong>.
+  </div>
+
+  <div class="q-item"><strong>a)</strong> Calcula la <strong>intensitat de corrent (<i>I</i>)</strong> que circula pel radiador d'oli i la <strong>resistència elèctrica (<i>R</i>)</strong> de la seva resistència:</div>
+  <div class="calc-box"></div>
+
+  <div class="q-item"><strong>b)</strong> Calcula la <strong>potència útil (<i>P</i><sub>útil</sub>)</strong> que realment escalfa l'habitació i el <strong>rendiment tèrmic (&eta;, en %)</strong> de la llar:</div>
+  <div class="calc-box"></div>
+
+  <div class="q-item"><strong>c)</strong> Quants <strong>kWh</strong> consumeix el radiador en un mes (30 dies)? Quin és el <strong>cost econòmic mensual (€)</strong> i quin <strong>percentatge dels ingressos familiars (900 €)</strong> representa?</div>
+  <div class="calc-box tall"></div>
+
+  <div class="q-item"><strong>d)</strong> Si la família obté un <strong>Bo Social amb un 60% de descompte</strong>, quants euros pagarà al mes? Explica breument per què millorar l'aïllament tèrmic (finestres/parets) combat la pobresa energètica de manera definitiva:</div>
+  <div class="calc-box"></div>
+  <div class="answer-box">
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- PART 3: POTÈNCIA, ENERGIA I RENDIMENT DE CENTRALS (BLOC 3)     -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="page-break"></div>
+
+  <div class="part-header">
+    <span>Part 3: Potència (MW), Energia (GWh), Hores Equivalents i Rendiment</span>
+    <span class=\"part-pts\">~13 min</span>
+  </div>
+
+  <div class="formulary-box no-break">
+    <strong>📐 Formulari (fórmules base desordenades) i pistes conceptuals · Part 3:</strong>
+    <div class="f-row">
+      <span>&eta; (%) = (<i>E</i><sub>útil</sub> &divide; <i>E</i><sub>entrada</sub>) &middot; 100</span>
+      <span>|</span>
+      <span><i>E</i> = <i>P</i> &middot; <i>t</i></span>
+      <span>|</span>
+      <span>Factor de capacitat (%) = (<i>h</i><sub>eq</sub> &divide; 8.760) &middot; 100</span>
+      <span>|</span>
+      <span><i>P</i><sub>total</sub> = N&ordm; parcs &middot; <i>P</i><sub>1 parc</sub></span>
+    </div>
+    <div class="f-hints">
+      <strong>Pistes:</strong>
+      &bull; <em>Unitats:</em> vigila les equivalències (1 GWh = 1.000 MWh) abans de relacionar potència (MW) i energia (MWh).
+      &bull; <em>Hores equivalents (<i>h</i><sub>eq</sub>):</em> hores que una central hauria de treballar a potència màxima per produir la seva energia anual.
+      &bull; <em>Energia perduda:</em> l'energia d'entrada es reparteix entre l'electricitat útil i la calor perduda.
+    </div>
+  </div>
+
+  <div class="context-card no-break">
+    <strong>Dades de centrals reals a Catalunya:</strong><br>
+    • <strong>Central Nuclear d'Ascó I:</strong> Potència <strong><i>P</i> = 1.030 MW</strong> &middot; Energia anual produïda: <strong><i>E</i> = 8.034 GWh (8.034.000 MWh)</strong>.<br>
+    • <strong>Parc Solar Fotovoltaic tipus:</strong> Potència <strong><i>P</i> = 50 MW</strong> &middot; Energia anual produïda: <strong><i>E</i> = 90 GWh (90.000 MWh)</strong>.<br>
+    • <strong>Central de Gas (Cicle Combinat):</strong> Rendiment del <strong>55%</strong>. En un torn crema gas equivalent a <strong>8.000 MWh</strong> d'energia tèrmica.
+  </div>
+
+  <div class="q-item"><strong>a)</strong> Calcula les <strong>hores equivalents anuals (<i>h</i><sub>eq</sub>)</strong> i el <strong>factor de capacitat (% d'ús respecte a les 8.760 h de l'any)</strong> d'Ascó I i del Parc Solar:</div>
+  <div class="calc-box tall">
+    <strong>1. Ascó I (1.030 MW):</strong><br><br><br><br><br>
+    <strong>2. Parc Solar (50 MW):</strong><br><br><br><br>
+  </div>
+
+  <div class="q-item"><strong>b)</strong> Quants <strong>parcs solars de 50 MW</strong> (90 GWh/any cadascun) caldrien per produir la mateixa energia anual que Ascó I (8.034 GWh)? Quina <strong>potència total (MW)</strong> sumarien tots aquests parcs?</div>
+  <div class="calc-box tall"></div>
+
+  <div class="q-item"><strong>c)</strong> A la <strong>Central de Gas</strong> (rendiment 55%, 8.000 MWh tèrmics d'entrada), quanta <strong>electricitat útil (MWh)</strong> s'obté i quanta <strong>energia es perd en calor (MWh)</strong>? Per què un cicle combinat aprofita més energia que una nuclear (33%)?</div>
+  <div class="calc-box"></div>
+  <div class="answer-box">
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- PART 4: ANÀLISI CRÍTICA, SEQUERA I DECISIÓ DE GOVERN          -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="page-break"></div>
+
+  <div class="part-header">
+    <span>Part 4: Anàlisi Crítica, Sequera i Decisió de Govern</span>
+    <span class=\"part-pts\">~10 min</span>
+  </div>
+
+  <div class="formulary-box no-break">
+    <strong>📐 Formulari i pistes conceptuals · Part 4:</strong>
+    <div class="f-row">
+      <span>Emissions = <i>E</i> &middot; Factor d'emissió</span>
+      <span>|</span>
+      <span><i>E</i> = <i>P</i> &middot; <i>t</i></span>
+    </div>
+    <div class="f-hints">
+      <strong>Pistes:</strong>
+      &bull; <em>Cercle viciós climàtic:</em> pensa com l'ús de combustibles fòssils agreuja la sequera i com la manca d'aigua freda afecta les centrals tèrmiques/nuclears.
+      &bull; <em>Potència (MW) vs Energia (GWh):</em> igualar la potència instal·lada no garanteix ni les mateixes hores de funcionament anuals ni electricitat a qualsevol hora.
+    </div>
+  </div>
+
+  <div class="q-item"><strong>a) Sequera i emissions de CO₂:</strong> A causa d'una sequera prolongada, les centrals hidroelèctriques de Catalunya produeixen en un any <strong>2.200 GWh menys</strong> del que és habitual. Per cobrir aquest dèficit s'encenen centrals de gas natural que emeten <strong>450 tones de CO₂ per cada GWh</strong> generat.</div>
+  <p style="font-size: 8.8pt; color: var(--text-muted); margin-bottom: 4px;">
+    1. Calcula les <strong>tones extra de CO₂</strong> emeses aquell any. 2. Explica amb les teves paraules per què aquesta situació crea un <em>cercle viciós climàtic</em> i com afecten les onades de calor i la manca de cabal als rius les centrals nuclears.
+  </p>
+  <div class="calc-box"></div>
+  <div class="answer-box">
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+  </div>
+
+  <div class="q-item" style="margin-top: 12px;"><strong>b) El dilema del Conseller/a (Potència vs Energia i gestió de xarxa):</strong></div>
+  <p style="font-size: 8.8pt; color: var(--text-muted); margin-bottom: 4px; break-after: avoid;">
+    Un titular de premsa afirma: <em>«Ja tenim 1.030 MW en plaques solars, la mateixa potència que Ascó I; per tant, ja podem apagar Ascó I demà sense cap problema.»</em><br>
+    Com a Conseller/a de Transició Ecològica, <strong>refuta aquesta afirmació</strong> utilitzant dos arguments tècnics (diferència entre MW i GWh, factor de capacitat i intermitència nocturna) i proposa <strong>dues solucions complementàries</strong> per garantir la llum les 24 hores quan tanquin les nuclears.
+  </p>
+  <div class="answer-box">
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- PART 5: REFLEXIÓ PERSONAL SOBRE L'APRENENTATGE (PÀGINA SENCERA)-->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div class="page-break"></div>
+
+  <div class="part-header">
+    <span>Part 5: Reflexió Personal sobre el Trimestre</span>
+    <span class=\"part-pts\">~5–7 min</span>
+  </div>
+
+  <div class="context-card no-break">
+    <strong>Tancament del trimestre:</strong> Aquesta última pàgina serveix per aturar-te un moment i pensar què t'emportes d'aquest projecte sobre l'energia a Catalunya. No hi ha una única resposta correcta: es valora la sinceritat, la claredat i que connectis els continguts amb la vida real.
+  </div>
+
+  <div class="q-item" style="margin-top: 10px;"><strong>a) El que ha estat més significatiu per a tu:</strong></div>
+  <p style="font-size: 8.8pt; color: var(--text-muted); margin-bottom: 4px; break-after: avoid;">
+    Quin tema, dada o exercici del trimestre t'ha sorprès més o t'ha fet reflexionar més (pobresa energètica, dependència exterior, funcionament de les centrals, sequera, etc.)? Explica per què:
+  </p>
+  <div class="answer-box">
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+  </div>
+
+  <div class="q-item" style="margin-top: 10px;"><strong>b) El que has après a fer o entendre:</strong></div>
+  <p style="font-size: 8.8pt; color: var(--text-muted); margin-bottom: 4px; break-after: avoid;">
+    Què saps calcular, interpretar o analitzar ara que abans de començar el trimestre no sabies (per exemple: entendre una factura elèctrica, diferenciar potència i energia, o comparar fonts d'energia)?
+  </p>
+  <div class="answer-box">
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+  </div>
+
+  <div class="q-item" style="margin-top: 10px;"><strong>c) Aplicació al teu dia a dia i a la teva vida d'adult/a:</strong></div>
+  <p style="font-size: 8.8pt; color: var(--text-muted); margin-bottom: 4px; break-after: avoid;">
+    Descriu <strong>dues situacions reals</strong> de la teva vida quotidiana actual o de quan siguis adult/a (a casa, triant tarifa o electrodomèstics, millorant l'aïllament, o com a ciutadà/na) on creus que podràs fer servir aquest aprenentatge:
+  </p>
+  <div class="answer-box" style="margin-bottom: 0;">
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+    <div class="answer-line"></div>
+  </div>
+
+</div>
+
+</body>
+</html>

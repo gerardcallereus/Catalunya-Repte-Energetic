@@ -113,23 +113,23 @@
 
     .main-hero-header {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
-      justify-content: center;
-      gap: 1.5rem;
+      justify-content: space-between;
+      gap: 2rem;
       margin-bottom: 2.5rem;
-      text-align: center;
+      text-align: left;
     }
 
     .hero-text-col {
-      text-align: center;
-      max-width: 860px;
-      margin: 0 auto;
+      text-align: left;
+      flex: 1;
+      min-width: 0;
     }
 
     .hero-text-col .lead {
-      margin: 0 auto;
-      text-align: center;
+      margin: 0;
+      text-align: left;
     }
 
     .hero-simulator-card {
@@ -2207,10 +2207,8 @@
       <button class="tab-btn active" data-tab-id="repte" onclick="switchTab(event, 'tab-repte')">El Repte de Govern</button>
       <button class="tab-btn" data-tab-id="fonts" onclick="switchTab(event, 'tab-fonts')">Fonts d'Energia</button>
       <button class="tab-btn" data-tab-id="centrals" onclick="switchTab(event, 'tab-centrals')">Catàleg de Centrals</button>
-      <button class="tab-btn" data-tab-id="xarxa" onclick="switchTab(event, 'tab-xarxa')">Distribució i Xarxa Elèctrica</button>
-      <button class="tab-btn" data-tab-id="balanca" onclick="switchTab(event, 'tab-balanca')">Demanda i consum d'energia</button>
-      <button class="tab-btn" data-tab-id="actors" onclick="switchTab(event, 'tab-actors')">Guia d'Actors Socials</button>
-      <button class="tab-btn" data-tab-id="politiques" onclick="switchTab(event, 'tab-politiques')">Polítiques Públiques</button>
+      <button class="tab-btn" data-tab-id="xarxa" onclick="switchTab(event, 'tab-xarxa')">Demanda, Distribució i Xarxa</button>
+      <button class="tab-btn" data-tab-id="actors" onclick="switchTab(event, 'tab-actors')">Actors Socials i Polítiques Públiques</button>
     </nav>
 
     <!-- TAB 1: EL REPTE DE GOVERN -->
@@ -3477,14 +3475,6 @@
                 <td><span style="color:var(--primary); font-weight:700;">Baix</span></td>
               </tr>
               <tr>
-                <td style="font-weight:600; color:var(--primary);">🔥 Solar Tèrmica (ACS / Calor)</td>
-                <td><span class="tech-pill renewable" style="font-size:0.75rem;">Renovable</span></td>
-                <td><strong style="color:var(--primary);">Sí</strong> (Amb dipòsit tèrmic)</td>
-                <td><strong style="color:var(--primary);">Molt Alta</strong> (&gt;65%-70%)</td>
-                <td><strong style="color:var(--primary);">No</strong> (0 directes)</td>
-                <td><span style="color:var(--primary); font-weight:700;">Baix</span></td>
-              </tr>
-              <tr>
                 <td style="font-weight:600; color:var(--primary);">💨 Eòlica Terrestre</td>
                 <td><span class="tech-pill renewable" style="font-size:0.75rem;">Renovable</span></td>
                 <td><span style="color:var(--rose); font-weight:700;">No</span> (Depèn del vent)</td>
@@ -3505,14 +3495,6 @@
                 <td><span class="tech-pill renewable" style="font-size:0.75rem;">Renovable</span></td>
                 <td><span style="color:var(--rose); font-weight:700;">No</span> (Més regular)</td>
                 <td>Alta (42%-50%)</td>
-                <td><strong style="color:var(--primary);">No</strong> (0 directes)</td>
-                <td><span style="color:var(--rose); font-weight:700;">Alt</span></td>
-              </tr>
-              <tr>
-                <td style="font-weight:600; color:var(--primary);">☀️ Termosolar (Sals Foses)</td>
-                <td><span class="tech-pill renewable" style="font-size:0.75rem;">Renovable</span></td>
-                <td><strong style="color:var(--primary);">Sí</strong> (Amb bateries tèrmiques)</td>
-                <td>Mitjana (28%-35%)</td>
                 <td><strong style="color:var(--primary);">No</strong> (0 directes)</td>
                 <td><span style="color:var(--rose); font-weight:700;">Alt</span></td>
               </tr>
@@ -3926,7 +3908,7 @@
               </div>
             </div>
 
-            <!-- Indicadors Didàctics Simplificats (Per a 4t d'ESO) -->
+            <!-- Indicadors Didàctics Simplificats -->
             <div style="display: flex; flex-direction: column; gap: 0.6rem;">
               <div class="sim-metric-card">
                 <span class="sim-metric-lbl">Estat del Moviment:</span>
@@ -4337,7 +4319,7 @@
                   <span>➡️ A través</span>
                 </div>
 
-                <!-- Botons de prova ràpida per a 4t d'ESO -->
+                <!-- Botons de prova ràpida -->
                 <div style="display: flex; gap: 0.4rem; margin-top: 0.4rem;">
                   <button type="button" id="faraday-pulse-in" class="btn" style="flex: 1; padding: 0.45rem; font-size: 0.76rem; border-radius: 6px; background: rgba(5,150,105,0.15); color: var(--primary); border: 1px solid var(--primary); cursor: pointer; font-weight: 600;">
                     ➡️ Inserir Ràpid
@@ -4416,7 +4398,7 @@
 
         <!-- 5 Etapes Sistemàtiques -->
         <h3 style="color: var(--secondary); margin-bottom: 1rem; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem;">
-          <span>⚙️</span> Les 5 Etapes Sistemàtiques del Procés (Per a 4t d'ESO)
+          <span>⚙️</span> Les 5 Etapes Sistemàtiques del Procés
         </h3>
 
         <div style="display: flex; flex-direction: column; gap: 0.9rem;">
@@ -4510,7 +4492,7 @@
 
         <!-- 5 Etapes Sistemàtiques -->
         <h3 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem;">
-          <span>⚙️</span> Les 5 Etapes Sistemàtiques del Procés (Per a 4t d'ESO)
+          <span>⚙️</span> Les 5 Etapes Sistemàtiques del Procés
         </h3>
 
         <div style="display: flex; flex-direction: column; gap: 0.9rem;">
@@ -4594,7 +4576,7 @@
 
         <!-- 5 Etapes Sistemàtiques -->
         <h3 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem;">
-          <span>⚙️</span> Les 5 Etapes Sistemàtiques del Procés (Per a 4t d'ESO)
+          <span>⚙️</span> Les 5 Etapes Sistemàtiques del Procés
         </h3>
 
         <div style="display: flex; flex-direction: column; gap: 0.9rem;">
@@ -4657,176 +4639,7 @@
 
     <!-- TAB XARXA: DISTRIBUCIÓ I XARXA ELÈCTRICA (SMART GRID) -->
     <section id="tab-xarxa" class="tab-content">
-      <!-- 1. CAPÇALERA I PRESENTACIÓ DEL SISTEMA DE TRANSPORT -->
-      <div class="glass-card">
-        <h2>
-          <svg style="width:24px; height:24px; fill:var(--secondary)" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-          Distribució i Xarxa Elèctrica: La Física del Transport i la Smart Grid Catalana
-        </h2>
-        <p style="font-size: 1rem; margin-bottom: 1.25rem; color: var(--text-main); line-height: 1.55;">
-          Un cop l'electricitat es genera a les centrals catalanes (Ascó, Vandellòs, parcs eòlics de la Terra Alta o salts d'aigua dels Pirineus), com arriba de manera instantània i segura als milions de llars, hospitals i fàbriques de Barcelona i de tot el territori? En aquest apartat aprendràs la <strong>física fonamental del transport a Molt Alta Tensió (MAT)</strong>, per què la xarxa ha d'estar sincronitzada a <strong>50,00 Hz</strong> i com pots posar-te al capdavant del sistema gestionant el centre de control amb el simulador oficial <strong>Catalunya Smart Grid (Supply)</strong>.
-        </p>
-
-        <!-- BANNER DE DOSSIER DE TREBALL -->
-        <div style="display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; background: rgba(2, 132, 199, 0.08); border: 1.5px solid rgba(2, 132, 199, 0.25); border-radius: 12px; padding: 1rem 1.25rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">
-          <div style="display: flex; align-items: center; gap: 0.75rem;">
-            <span style="font-size: 1.8rem;">📑</span>
-            <div>
-              <div style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">Dossier de Treball de l'Alumne/a · Bloc 4 (Activitat A4)</div>
-              <div style="font-size: 0.82rem; color: var(--text-muted);">Inclou els càlculs de la Llei de Joule, experiments guiats amb el simulador Supply i el dilema del traçat de la MAT.</div>
-            </div>
-          </div>
-          <div style="display: flex; gap: 0.5rem;">
-            <a href="dossier-bloc-4.html" target="_blank" class="sim-btn" style="background: #0284c7; color: white; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px;">
-              📄 Obrir Dossier Bloc 4
-            </a>
-            <a href="autocorreccio-bloc-4.html" target="_blank" class="sim-btn" style="background: rgba(255,255,255,0.08); border: 1px solid var(--card-border); color: var(--text-main); text-decoration: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px;">
-              ✅ Autocorrecció
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. LA FÍSICA DEL TRANSPORT: JOULE I LINIES MAT -->
-      <div class="glass-card">
-        <h3>
-          <svg style="width:20px; height:20px; fill:var(--amber)" viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.88 0-.33-.75-.31-.78C8.48 10.94 10.42 7.54 13.01 3h1l-1 7h3.51c.4 0 .62.19.4.66C12.97 17.55 11 21 11 21z"/></svg>
-          1. La Física del Transport Elèctric: La Llei de Joule i la Necessitat de la Molt Alta Tensió (MAT)
-        </h3>
-        <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.25rem;">
-          Quan els electrons viatgen a través d'un cable conductor de coure o alumini, xoquen constantment contra els àtoms del metall. Aquests xocs generen una pèrdua d'energia en forma de calor descrita per la <strong>Llei de Joule</strong>. Com més intensitat de corrent ($I$) circula pel cable, <strong>més energia es perd al quadrat</strong>!
-        </p>
-
-        <div class="grid-2" style="margin-bottom: 1.5rem;">
-          <!-- TARGETA FÓRMULA -->
-          <div style="background: rgba(255, 255, 255, 0.02); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--card-border);">
-            <div style="font-weight: 700; color: var(--secondary); margin-bottom: 0.5rem; font-size: 0.95rem;">📐 Les Dues Lleis que Governen el Transport</div>
-            <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 0.85rem; font-family: monospace; font-size: 0.92rem; line-height: 1.7; color: #7dd3fc; margin-bottom: 0.75rem;">
-              • Potència transmesa: <span style="color: #fff; font-weight: 700;">P = V · I</span> &implies; <span style="color: #38bdf8; font-weight: 700;">I = P / V</span><br>
-              • Pèrdues per calor: <span style="color: #f87171; font-weight: 700;">P_pèrdua = I² · R</span>
-            </div>
-            <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0; line-height: 1.45;">
-              La clau de l'enginyeria elèctrica: per transportar una potència donada ($P$), si <strong>multipliquem la tensió ($V$) per 16</strong>, la intensitat ($I$) es redueix per 16, i per tant les pèrdues de calor ($I^2$) <strong>es redueixen per 16² = 256 vegades</strong>!
-            </p>
-          </div>
-
-          <!-- TARGETA COMPARATIVA CAS 400 MW -->
-          <div style="background: rgba(255, 255, 255, 0.02); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--card-border);">
-            <div style="font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; font-size: 0.95rem;">🔬 Exemple Real: Transport de 400 MW en 100 km (R = 2 &Omega;)</div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.5rem;">
-              <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 8px; padding: 0.75rem;">
-                <div style="font-size: 0.8rem; font-weight: 700; color: #f87171; margin-bottom: 0.25rem;">Transport a 25 kV (MT)</div>
-                <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.4;">
-                  • I = 400M / 25k = <strong>16.000 A</strong><br>
-                  • P_pèrdua = 16k² · 2 = <strong style="color: #f87171;">512 MW</strong><br>
-                  <span style="color:#f87171; font-weight:600;">💥 Es perd el 128% de l'energia! Els cables es fonen a l'instant.</span>
-                </div>
-              </div>
-              <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 8px; padding: 0.75rem;">
-                <div style="font-size: 0.8rem; font-weight: 700; color: #34d399; margin-bottom: 0.25rem;">Transport a 400 kV (MAT)</div>
-                <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.4;">
-                  • I = 400M / 400k = <strong>1.000 A</strong><br>
-                  • P_pèrdua = 1k² · 2 = <strong style="color: #34d399;">2 MW</strong><br>
-                  <span style="color:#34d399; font-weight:600;">✅ Només el 0,5% de pèrdues! L'energia arriba íntegra a destí.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ESCALAT DE TENSIONS I SUBESTACIONS -->
-        <div style="background: rgba(2, 132, 199, 0.04); border: 1px solid rgba(2, 132, 199, 0.2); border-radius: 12px; padding: 1.25rem;">
-          <h4 style="color: var(--secondary); font-size: 0.95rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
-            <span>🏢</span> Els 5 Esglaons de la Xarxa Elèctrica: Per què calen les Subestacions?
-          </h4>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; font-size: 0.84rem;">
-            <div style="background: rgba(255,255,255,0.03); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--card-border);">
-              <div style="color: #38bdf8; font-weight: 700; margin-bottom: 0.25rem;">1. Generació</div>
-              <div style="color: var(--text-muted);">10 kV – 20 kV als alternadors de la central elèctrica.</div>
-            </div>
-            <div style="background: rgba(255,255,255,0.03); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--card-border);">
-              <div style="color: #38bdf8; font-weight: 700; margin-bottom: 0.25rem;">2. ST Elevadora</div>
-              <div style="color: var(--text-muted);">Puja a <strong>400 kV (MAT)</strong> per minimitzar pèrdues en el viatge llarg.</div>
-            </div>
-            <div style="background: rgba(255,255,255,0.03); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--card-border);">
-              <div style="color: #38bdf8; font-weight: 700; margin-bottom: 0.25rem;">3. Transport Troncal</div>
-              <div style="color: var(--text-muted);">Grans torres aèries de 45m gestionades per Red Eléctrica (REE).</div>
-            </div>
-            <div style="background: rgba(255,255,255,0.03); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--card-border);">
-              <div style="color: #38bdf8; font-weight: 700; margin-bottom: 0.25rem;">4. ST Reductora</div>
-              <div style="color: var(--text-muted);">Baixa a <strong>110 kV i 25 kV</strong> per entrar de forma segura a comarques i polígons.</div>
-            </div>
-            <div style="background: rgba(255,255,255,0.03); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--card-border);">
-              <div style="color: #38bdf8; font-weight: 700; margin-bottom: 0.25rem;">5. Distribució Final</div>
-              <div style="color: var(--text-muted);">Casetes de barri: <strong>400 V trifàsic / 230 V domèstic</strong> als endolls.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. L'EQUILIBRI A 50.0 HZ I LA DUCK CURVE -->
-      <div class="glass-card">
-        <h3>
-          <svg style="width:20px; height:20px; fill:var(--primary)" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-          2. La Dinàmica de Xarxa: El Balanç de 50,00 Hz, la Corba d'Ànec i el Bombeig
-        </h3>
-
-        <div class="grid-2" style="margin-bottom: 1.25rem;">
-          <div style="background: rgba(255, 255, 255, 0.02); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--card-border);">
-            <div style="font-weight: 700; color: #a5b4fc; margin-bottom: 0.5rem; font-size: 0.95rem;">⏱️ Per què la Freqüència ha d'estar a 50,00 Hz?</div>
-            <p style="font-size: 0.86rem; color: var(--text-muted); line-height: 1.5; margin: 0;">
-              A la xarxa elèctrica no hi ha magatzems intermedis d'electrons. Tota l'energia consumida s'ha de generar exactament en el mateix mil·lisegon. Si la demanda supera la generació, el parell electromagnètic resistent <strong>frena els rotors dels alternadors</strong> i la freqüència cau per sota de 50 Hz. Si cau per sota de 49,0 Hz, els relés de seguretat desconnecten barris sencers (<em>deslastrament de càrrega</em>) per evitar un col·lapse continental (<strong>Blackout</strong>).
-            </p>
-          </div>
-
-          <div style="background: rgba(255, 255, 255, 0.02); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--card-border);">
-            <div style="font-weight: 700; color: #f59e0b; margin-bottom: 0.5rem; font-size: 0.95rem;">🦆 La "Corba de l'Ànec" i el Bombeig dels Pirineus</div>
-            <p style="font-size: 0.86rem; color: var(--text-muted); line-height: 1.5; margin: 0;">
-              Al migdia (13h-15h), les plaques solars generen un excedent gegantí d'energia. Al capvespre (20h-22h), el sol s'apaga just quan les llars engeguen forns, llums i televisors. Per no dependre d'engegar centrals tèrmiques de gas i disparar el CO₂, Catalunya empra les <strong>centrals hidroelèctriques reversibles dels Pirineus</strong> com a bateries gegants: utilitzen l'excedent solar per bombar aigua amunt i la turbinen al vespre amb zero emissions.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. EL SIMULADOR CATALUNYA SMART GRID (PROJECTE SUPPLY) -->
-      <div class="glass-card" style="border: 1.5px solid rgba(2, 132, 199, 0.35); box-shadow: 0 8px 32px rgba(2, 132, 199, 0.1);">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
-          <div>
-            <h3 style="margin: 0; color: #fff; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
-              <span>🎮</span> Simulador Oficial: Catalunya Smart Grid (Supply)
-            </h3>
-            <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0.25rem 0 0 0;">
-              Gestiona el despatx de control de la xarxa elèctrica catalana en temps real. Construeix línies, administra subestacions i evita el col·lapse del sistema!
-            </p>
-          </div>
-          <div style="display: flex; gap: 0.5rem; align-items: center;">
-            <button onclick="document.getElementById('supply-iframe').requestFullscreen()" class="sim-btn" style="background: rgba(255,255,255,0.08); border: 1px solid var(--card-border); color: #fff; padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;">
-              ⛶ Pantalla Completa
-            </button>
-            <a href="supply/index.html" target="_blank" class="sim-btn" style="background: #0284c7; color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
-              Obrir en Finestra Nova ↗
-            </a>
-          </div>
-        </div>
-
-        <!-- GUIA D'OBJECTIUS DEL JOC -->
-        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 0.85rem 1.1rem; margin-bottom: 1rem; font-size: 0.83rem; color: var(--text-muted); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
-          <div><strong style="color: #38bdf8;">1. Connecta les Subestacions:</strong> Els cables d'alta potència requereixen subestacions transformadores com a nodes per evitar cremar la xarxa ciutadana.</div>
-          <div><strong style="color: #f59e0b;">2. Gestiona el Cicle Dia/Nit:</strong> Preveu la caiguda solar del vespre i prepara la hidroelèctrica o el gas per absorbir el pic nocturn.</div>
-          <div><strong style="color: #ef4444;">3. Controla les Emissions de CO₂:</strong> Si abuses del cicle combinat de gas fòssil, el comptador d'emissions superarà el sostre permès per la UE.</div>
-          <div><strong style="color: #34d399;">4. Mantén 50.0 Hz:</strong> Si la demanda supera la generació, la freqüència caurà ràpidament cap al perillós Blackout.</div>
-        </div>
-
-        <!-- CONTENIDOR IFRAME RESPONSIVE -->
-        <div style="position: relative; width: 100%; height: 750px; border-radius: 12px; overflow: hidden; border: 1px solid var(--card-border); background: #0f172a;">
-          <iframe id="supply-iframe" src="supply/index.html" style="width: 100%; height: 100%; border: none; display: block;" title="Catalunya Smart Grid Simulator" allow="fullscreen"></iframe>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- TAB 3: DEMANDA I CONSUM D'ENERGIA -->
-    <section id="tab-balanca" class="tab-content">
+      <!-- SECCIÓ 1: DEMANDA I CONSUM D'ENERGIA -->
       <div class="glass-card">
         <h2>
           <svg style="width:24px; height:24px; fill:var(--primary)" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
@@ -5129,6 +4942,167 @@
           </div>
         </div>
       </div>
+
+      <!-- 1. CAPÇALERA I PRESENTACIÓ DEL SISTEMA DE TRANSPORT -->
+      <div class="glass-card" style="margin-top: 2rem;">
+        <h2>
+          <svg style="width:24px; height:24px; fill:var(--secondary)" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+          Distribució i Xarxa Elèctrica: La Física del Transport i la Smart Grid Catalana
+        </h2>
+        <p style="font-size: 1rem; margin-bottom: 0.25rem; color: var(--text-main); line-height: 1.55;">
+          Un cop l'electricitat es genera a les centrals catalanes (Ascó, Vandellòs, parcs eòlics de la Terra Alta o salts d'aigua dels Pirineus), com arriba de manera instantània i segura als milions de llars, hospitals i fàbriques de Barcelona i de tot el territori? En aquest apartat aprendràs la <strong>física fonamental del transport a Molt Alta Tensió (MAT)</strong>, per què la xarxa ha d'estar sincronitzada a <strong>50,00 Hz</strong> i com pots posar-te al capdavant del sistema gestionant el centre de control amb el simulador oficial <strong>Catalunya Smart Grid (Supply)</strong>.
+        </p>
+      </div>
+
+      <!-- 2. LA FÍSICA DEL TRANSPORT: JOULE I LINIES MAT -->
+      <div class="glass-card">
+        <h3>
+          <svg style="width:20px; height:20px; fill:var(--amber)" viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.88 0-.33-.75-.31-.78C8.48 10.94 10.42 7.54 13.01 3h1l-1 7h3.51c.4 0 .62.19.4.66C12.97 17.55 11 21 11 21z"/></svg>
+          1. La Física del Transport Elèctric: La Llei de Joule i la Necessitat de la Molt Alta Tensió (MAT)
+        </h3>
+        <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.25rem;">
+          Quan els electrons viatgen a través d'un cable conductor de coure o alumini, xoquen constantment contra els àtoms del metall. Aquests xocs generen una pèrdua d'energia en forma de calor descrita per la <strong>Llei de Joule</strong>. Com més intensitat de corrent (<i>I</i>) circula pel cable, <strong>més energia es perd al quadrat</strong>!
+        </p>
+
+        <div class="grid-2" style="margin-bottom: 1.5rem;">
+          <!-- TARGETA FÓRMULA -->
+          <div style="background: #f8fafc; padding: 1.25rem; border-radius: 12px; border: 1px solid var(--card-border);">
+            <div style="font-weight: 700; color: var(--secondary); margin-bottom: 0.5rem; font-size: 0.95rem;">📐 Les Dues Lleis que Governen el Transport</div>
+            <div style="background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 0.85rem; font-family: monospace; font-size: 0.92rem; line-height: 1.7; color: #e2e8f0; margin-bottom: 0.75rem;">
+              • Potència transmesa: <span style="color: #fff; font-weight: 700;">P = V &middot; I</span> &#8658; <span style="color: #38bdf8; font-weight: 700;">I = P / V</span><br>
+              • Pèrdues per calor: <span style="color: #fca5a5; font-weight: 700;">P_pèrdua = I&sup2; &middot; R</span>
+            </div>
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0; line-height: 1.45;">
+              La clau de l'enginyeria elèctrica: per transportar una potència donada (<i>P</i>), si <strong>multipliquem la tensió (<i>V</i>) per 16</strong>, la intensitat (<i>I</i>) es redueix per 16, i per tant les pèrdues de calor (<i>I</i><sup>2</sup>) <strong>es redueixen per 16<sup>2</sup> = 256 vegades</strong>!
+            </p>
+          </div>
+
+          <!-- TARGETA COMPARATIVA CAS 400 MW -->
+          <div style="background: #f8fafc; padding: 1.25rem; border-radius: 12px; border: 1px solid var(--card-border);">
+            <div style="font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; font-size: 0.95rem;">🔬 Exemple Real: Transport de 400 MW en 100 km (R = 2 &Omega;)</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.5rem;">
+              <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 0.75rem;">
+                <div style="font-size: 0.8rem; font-weight: 700; color: #b91c1c; margin-bottom: 0.25rem;">Transport a 25 kV (MT)</div>
+                <div style="font-size: 0.8rem; color: #334155; line-height: 1.45;">
+                  • I = 400M / 25k = <strong>16.000 A</strong><br>
+                  • P_pèrdua = 16k&sup2; &middot; 2 = <strong style="color: #b91c1c;">512 MW</strong><br>
+                  <span style="color:#b91c1c; font-weight:600;">💥 Es perd el 128% de l'energia! Els cables es fonen a l'instant.</span>
+                </div>
+              </div>
+              <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 0.75rem;">
+                <div style="font-size: 0.8rem; font-weight: 700; color: #047857; margin-bottom: 0.25rem;">Transport a 400 kV (MAT)</div>
+                <div style="font-size: 0.8rem; color: #334155; line-height: 1.45;">
+                  • I = 400M / 400k = <strong>1.000 A</strong><br>
+                  • P_pèrdua = 1k&sup2; &middot; 2 = <strong style="color: #047857;">2 MW</strong><br>
+                  <span style="color:#047857; font-weight:600;">✅ Només el 0,5% de pèrdues! L'energia arriba íntegra a destí.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ESCALAT DE TENSIONS I SUBESTACIONS -->
+        <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 1.25rem;">
+          <h4 style="color: #0369a1; font-size: 0.95rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span>🏢</span> Els 5 Esglaons de la Xarxa Elèctrica: Per què calen les Subestacions?
+          </h4>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; font-size: 0.84rem;">
+            <div style="background: #ffffff; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--card-border);">
+              <div style="color: #0369a1; font-weight: 700; margin-bottom: 0.25rem;">1. Generació</div>
+              <div style="color: var(--text-muted);">10 kV – 20 kV als alternadors de la central elèctrica.</div>
+            </div>
+            <div style="background: #ffffff; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--card-border);">
+              <div style="color: #0369a1; font-weight: 700; margin-bottom: 0.25rem;">2. ST Elevadora</div>
+              <div style="color: var(--text-muted);">Puja a <strong>400 kV (MAT)</strong> per minimitzar pèrdues en el viatge llarg.</div>
+            </div>
+            <div style="background: #ffffff; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--card-border);">
+              <div style="color: #0369a1; font-weight: 700; margin-bottom: 0.25rem;">3. Transport Troncal</div>
+              <div style="color: var(--text-muted);">Grans torres aèries de 45m gestionades per Red Eléctrica (REE).</div>
+            </div>
+            <div style="background: #ffffff; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--card-border);">
+              <div style="color: #0369a1; font-weight: 700; margin-bottom: 0.25rem;">4. ST Reductora</div>
+              <div style="color: var(--text-muted);">Baixa a <strong>110 kV i 25 kV</strong> per entrar de forma segura a comarques i polígons.</div>
+            </div>
+            <div style="background: #ffffff; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--card-border);">
+              <div style="color: #0369a1; font-weight: 700; margin-bottom: 0.25rem;">5. Distribució Final</div>
+              <div style="color: var(--text-muted);">Casetes de barri: <strong>400 V trifàsic / 230 V domèstic</strong> als endolls.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. L'EQUILIBRI A 50.0 HZ I LA DUCK CURVE -->
+      <div class="glass-card">
+        <h3>
+          <svg style="width:20px; height:20px; fill:var(--primary)" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          2. La Dinàmica de Xarxa: El Balanç de 50,00 Hz, la Corba d'Ànec i el Bombeig
+        </h3>
+
+        <div class="grid-2" style="margin-bottom: 1.25rem;">
+          <div style="background: #f8fafc; padding: 1.25rem; border-radius: 12px; border: 1px solid var(--card-border);">
+            <div style="font-weight: 700; color: var(--indigo); margin-bottom: 0.5rem; font-size: 0.95rem;">⏱️ Per què la Freqüència ha d'estar a 50,00 Hz?</div>
+            <p style="font-size: 0.86rem; color: var(--text-muted); line-height: 1.5; margin: 0;">
+              A la xarxa elèctrica no hi ha magatzems intermedis d'electrons. Tota l'energia consumida s'ha de generar exactament en el mateix mil·lisegon. Si la demanda supera la generació, el parell electromagnètic resistent <strong>frena els rotors dels alternadors</strong> i la freqüència cau per sota de 50 Hz. Si cau per sota de 49,0 Hz, els relés de seguretat desconnecten barris sencers (<em>deslastrament de càrrega</em>) per evitar un col·lapse continental (<strong>Blackout</strong>).
+            </p>
+          </div>
+
+          <div style="background: #f8fafc; padding: 1.25rem; border-radius: 12px; border: 1px solid var(--card-border);">
+            <div style="font-weight: 700; color: #b45309; margin-bottom: 0.5rem; font-size: 0.95rem;">🦆 La "Corba de l'Ànec" i el Bombeig dels Pirineus</div>
+            <p style="font-size: 0.86rem; color: var(--text-muted); line-height: 1.5; margin: 0;">
+              Al migdia (13h-15h), les plaques solars generen un excedent gegantí d'energia. Al capvespre (20h-22h), el sol s'apaga just quan les llars engeguen forns, llums i televisors. Per no dependre d'engegar centrals tèrmiques de gas i disparar el CO₂, Catalunya empra les <strong>centrals hidroelèctriques reversibles dels Pirineus</strong> com a bateries gegants: utilitzen l'excedent solar per bombar aigua amunt i la turbinen al vespre amb zero emissions.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. EL SIMULADOR CATALUNYA SMART GRID (PROJECTE SUPPLY) -->
+      <div class="glass-card" style="border: 1.5px solid #7dd3fc; box-shadow: 0 8px 28px rgba(2, 132, 199, 0.08);">
+        <h3 style="margin: 0 0 0.4rem 0; color: var(--text-main); font-size: 1.18rem; display: flex; align-items: center; gap: 0.5rem;">
+          <span>🎮</span> Simulador Oficial: Catalunya Smart Grid (Supply)
+        </h3>
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin: 0 0 1rem 0; line-height: 1.5;">
+          Gestiona el despatx de control de la xarxa elèctrica catalana en temps real. Construeix línies, administra subestacions i evita el col·lapse del sistema!
+        </p>
+
+        <!-- TARGETA VISUAL CLICABLE PER OBRIR EN FINESTRA NOVA -->
+        <a href="supply/index.html" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); border: 2px solid #0284c7; border-radius: 14px; padding: 1.25rem 1.5rem; text-decoration: none; color: #f8fafc; margin-bottom: 1.1rem; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <div style="width: 64px; height: 64px; border-radius: 12px; background: rgba(56, 189, 248, 0.16); border: 1.5px solid rgba(56, 189, 248, 0.4); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <div>
+              <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #38bdf8; margin-bottom: 2px;">Simulador Interactiu &middot; Xarxa Elèctrica 50,00 Hz</div>
+              <div style="font-size: 1.15rem; font-weight: 800; color: #ffffff;">Catalunya Smart Grid (Supply)</div>
+              <div style="font-size: 0.85rem; color: #cbd5e1; margin-top: 2px;">Fes clic aquí per obrir el simulador en una finestra nova</div>
+            </div>
+          </div>
+          <span style="background: #0284c7; color: #ffffff; padding: 10px 18px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);">
+            Obrir en Finestra Nova &#8599;
+          </span>
+        </a>
+
+        <!-- GUIA D'OBJECTIUS DEL JOC (COLORS CLARS I ALTA LLEGIBILITAT) -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; font-size: 0.86rem; line-height: 1.5;">
+          <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-left: 4px solid #0284c7; border-radius: 10px; padding: 0.85rem 1rem; color: #1e293b;">
+            <strong style="color: #0369a1; display: block; margin-bottom: 3px;">1. Connecta les Subestacions</strong>
+            Els cables d'alta potència requereixen subestacions transformadores com a nodes per evitar cremar la xarxa ciutadana.
+          </div>
+          <div style="background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 10px; padding: 0.85rem 1rem; color: #1e293b;">
+            <strong style="color: #b45309; display: block; margin-bottom: 3px;">2. Gestiona el Cicle Dia/Nit</strong>
+            Preveu la caiguda solar del vespre i prepara la hidroelèctrica o el gas per absorbir el pic nocturn.
+          </div>
+          <div style="background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #e11d48; border-radius: 10px; padding: 0.85rem 1rem; color: #1e293b;">
+            <strong style="color: #be123c; display: block; margin-bottom: 3px;">3. Controla les Emissions de CO₂</strong>
+            Si abuses del cicle combinat de gas fòssil, el comptador d'emissions superarà el sostre permès per la UE.
+          </div>
+          <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid #059669; border-radius: 10px; padding: 0.85rem 1rem; color: #1e293b;">
+            <strong style="color: #047857; display: block; margin-bottom: 3px;">4. Mantén 50,00 Hz</strong>
+            Si la demanda supera la generació, la freqüència caurà ràpidament cap al perillós Blackout.
+          </div>
+        </div>
+      </div>
     </section>
     <!-- TAB 4: GUIA D'ACTORS SOCIALS -->
     <!-- TAB 4: GUIA D'ACTORS SOCIALS (MINI-JOC) -->
@@ -5387,11 +5361,9 @@
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- TAB 5: POLÍTIQUES PÚBLIQUES -->
-    <section id="tab-politiques" class="tab-content">
-      <div class="glass-card">
+      <!-- SECCIÓ FUSIONADA: POLÍTIQUES PÚBLIQUES -->
+      <div class="glass-card" style="margin-top: 2rem;">
         <h2>
           <svg style="width:24px; height:24px; fill:var(--primary)" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
           L'Arsenal Legislatiu: Guia de les 24 Polítiques Públiques
@@ -6137,7 +6109,7 @@
     // Control de visibilitat i configuració (config.js)
     function applyAppConfig() {
       const config = window.APP_CONFIG || {
-        tabs: { repte: true, fonts: true, centrals: true, xarxa: true, balanca: true, actors: true, politiques: true },
+        tabs: { repte: true, fonts: true, centrals: true, xarxa: true, actors: true },
         simulator: true
       };
 
@@ -6153,9 +6125,7 @@
         fonts: 'tab-fonts',
         centrals: 'tab-centrals',
         xarxa: 'tab-xarxa',
-        balanca: 'tab-balanca',
-        actors: 'tab-actors',
-        politiques: 'tab-politiques'
+        actors: 'tab-actors'
       };
 
       let visibleTabsCount = 0;
